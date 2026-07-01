@@ -1,0 +1,3751 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlphaNifty - Premium Investment & Wealth Calculators</title>
+    <meta name="description" content="Calculate your Step-Up SIP, Inflation-Adjusted SWP, and Lumpsum mutual fund returns with AlphaNifty's corporate-style wealth builders.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <style>/* 
+ * AlphaNifty Investment Calculators - Design System 
+ */
+
+/* Custom Reset & CSS Variables */
+:root {
+    /* Color Palette */
+    --color-bg-primary: #FFFFFF;
+    --color-bg-card: #FFFFFF;
+    --color-text-primary: #0F172A;
+    --color-text-secondary: #475569;
+    --color-text-light: #94A3B8;
+    
+    /* Green (Growth) */
+    --color-green: #10B981;
+    --color-green-dark: #065F46;
+    --color-green-light: #ECFDF5;
+    --grad-green: linear-gradient(135deg, #00A86B 0%, #10B981 100%);
+    --grad-green-glow: 0 0 15px rgba(16, 185, 129, 0.4);
+
+    /* Golden Yellow (Wealth) */
+    --color-gold: #F5A623;
+    --color-gold-dark: #B38F00;
+    --color-gold-light: #FFFBEB;
+    --grad-gold: linear-gradient(135deg, #FFD54F 0%, #F5A623 50%, #B38F00 100%);
+    --grad-gold-glow: 0 0 15px rgba(245, 166, 35, 0.4);
+
+    /* Corporate Blue (Trust) */
+    --color-blue: #2563EB;
+    --color-blue-dark: #1E3E62;
+    --color-blue-light: #EFF6FF;
+    --grad-blue: linear-gradient(135deg, #2563EB 0%, #1E3E62 100%);
+    --grad-blue-glow: 0 0 15px rgba(37, 99, 235, 0.4);
+
+    /* Neutral Gradients & Borders */
+    --border-color: #E2E8F0;
+    --border-glass: rgba(255, 255, 255, 0.7);
+    --shadow-premium: 0 10px 30px -5px rgba(11, 25, 44, 0.06), 0 4px 12px -2px rgba(11, 25, 44, 0.04);
+    --shadow-hover: 0 20px 40px -5px rgba(11, 25, 44, 0.12), 0 8px 16px -2px rgba(11, 25, 44, 0.06);
+    --shadow-inset: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-pill: 9999px;
+
+    /* Font stack */
+    --font-primary: 'Inter', sans-serif;
+    --font-heading: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Utilities */
+.text-green { color: var(--color-green); }
+.text-gold { color: var(--color-gold); }
+.text-blue { color: var(--color-blue); }
+.font-outfit { font-family: var(--font-heading); }
+.hidden { display: none !important; }
+
+/* Wrapper Layout */
+.app-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+    padding: 2rem 0;
+}
+
+.content-container, .header-container, .footer-container {
+    width: 92%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* Header Styling */
+.main-header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0.8rem 0;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo-link {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+
+/* Tab Navigation Buttons */
+.nav-tabs {
+    display: flex;
+    gap: 0.5rem;
+    background: #F1F5F9;
+    padding: 0.35rem;
+    border-radius: var(--radius-md);
+}
+
+.tab-btn {
+    border: none;
+    background: transparent;
+    padding: 0.6rem 1.2rem;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tab-btn i {
+    font-size: 1rem;
+}
+
+.tab-btn:hover {
+    color: var(--color-text-primary);
+}
+
+.tab-btn.active {
+    background-color: var(--color-bg-card);
+    color: var(--color-blue-dark);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+/* Hero Section */
+.hero-section {
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--color-blue-dark);
+    letter-spacing: -0.025em;
+    margin-bottom: 0.5rem;
+}
+
+.hero-subtitle {
+    font-size: 1.05rem;
+    color: var(--color-text-secondary);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Calculator Grid Setup */
+.calculator-grid,
+.bottom-results-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+}
+
+/* Cards System */
+.calculator-card {
+    background-color: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-premium);
+    padding: 2.2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.calculator-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.8rem;
+    color: var(--color-blue-dark);
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+/* Form / Inputs styling */
+.inputs-group {
+    display: none;
+}
+
+.inputs-group.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.input-wrapper {
+    margin-bottom: 1.8rem;
+}
+
+.input-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+}
+
+.input-labels label {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.input-box-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: #F8FAFC;
+    border: 1.5px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 0.35rem 0.65rem;
+    transition: border-color 0.2s ease;
+}
+
+.input-box-wrapper:focus-within {
+    border-color: var(--color-blue);
+    background-color: #FFFFFF;
+}
+
+.input-box-wrapper input {
+    border: none;
+    background: transparent;
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    text-align: right;
+    width: 100px;
+    outline: none;
+}
+
+/* Remove Arrows from Number Input */
+.input-box-wrapper input::-webkit-outer-spin-button,
+.input-box-wrapper input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.input-box-wrapper input[type=number] {
+    -moz-appearance: textfield;
+}
+
+.currency-prefix {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    margin-right: 0.25rem;
+}
+
+.currency-suffix {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    margin-left: 0.25rem;
+}
+
+.input-help-text {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    margin-top: 0.4rem;
+}
+
+/* Custom Range Sliders */
+.styled-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: var(--radius-pill);
+    background: #E2E8F0;
+    outline: none;
+    margin: 0.5rem 0;
+}
+
+/* Slider Limits Text */
+.slider-limits {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    font-weight: 500;
+}
+
+/* Thumb customizations */
+.styled-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    border: 3px solid #FFFFFF;
+}
+
+.styled-slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    border: 3px solid #FFFFFF;
+}
+
+.styled-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
+.styled-slider::-moz-range-thumb:hover {
+    transform: scale(1.15);
+}
+
+/* Slider Track Color variations */
+.green-slider::-webkit-slider-thumb {
+    background: var(--color-green);
+    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+}
+.green-slider::-moz-range-thumb {
+    background: var(--color-green);
+    box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+}
+.green-slider::-webkit-slider-thumb:active {
+    box-shadow: var(--grad-green-glow);
+}
+
+.blue-slider::-webkit-slider-thumb {
+    background: var(--color-blue);
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+}
+.blue-slider::-moz-range-thumb {
+    background: var(--color-blue);
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+}
+.blue-slider::-webkit-slider-thumb:active {
+    box-shadow: var(--grad-blue-glow);
+}
+
+.gold-slider::-webkit-slider-thumb {
+    background: var(--color-gold);
+    box-shadow: 0 2px 6px rgba(245, 166, 35, 0.3);
+}
+.gold-slider::-moz-range-thumb {
+    background: var(--color-gold);
+    box-shadow: 0 2px 6px rgba(245, 166, 35, 0.3);
+}
+.gold-slider::-webkit-slider-thumb:active {
+    box-shadow: var(--grad-gold-glow);
+}
+
+/* Step Up Toggle Card */
+.step-up-toggle-card {
+    background-color: var(--color-bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 1.2rem;
+    margin-top: 1.5rem;
+}
+
+.toggle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.toggle-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.toggle-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--color-blue-dark);
+}
+
+.toggle-desc {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+
+/* iOS Toggle Switch Switch styling */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #CBD5E1;
+    transition: .3s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+}
+
+input:checked + .slider {
+    background-color: var(--color-green);
+}
+
+input:checked + .slider:before {
+    transform: translateX(22px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* Step-Up controls body container */
+.stepup-inputs-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+    opacity: 0;
+}
+
+.stepup-inputs-body.active {
+    max-height: 500px;
+    opacity: 1;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--border-color);
+    transition: max-height 0.3s cubic-bezier(1, 0, 1, 0), opacity 0.3s ease;
+}
+
+.step-type-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.2rem;
+    background: #E2E8F0;
+    padding: 0.25rem;
+    border-radius: var(--radius-sm);
+}
+
+.step-type-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0.45rem 0;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.step-type-btn.active {
+    background-color: var(--color-bg-card);
+    color: var(--color-text-primary);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Actions footer buttons */
+.inputs-footer-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.btn-secondary {
+    background: var(--color-blue-light);
+    color: var(--color-blue);
+    border: 1px solid rgba(37, 99, 235, 0.15);
+    padding: 0.65rem 1.3rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background: var(--color-blue);
+    color: #FFFFFF;
+}
+
+.btn-link {
+    background: transparent;
+    border: none;
+    color: var(--color-text-secondary);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: color 0.2s ease;
+}
+
+.btn-link:hover {
+    color: var(--color-text-primary);
+}
+
+/* Right Column styling */
+.results-column {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+
+
+/* Logo 3D Extruded Container */
+.logo-3d-container {
+    position: relative;
+    height: 52px;
+    width: 125px;
+    display: inline-block;
+    transform-style: preserve-3d;
+    animation: rotate3DContinuous 12s linear infinite;
+    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: grab;
+}
+
+.logo-3d-container:active {
+    cursor: grabbing;
+}
+
+/* On hover: pause rotation and scale container */
+.logo-link:hover .logo-3d-container {
+    animation-play-state: paused;
+    transform: perspective(800px) scale(1.08);
+}
+
+/* Logo Image Styling for Extrusion Layers */
+.logo-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+    pointer-events: none; /* Let container handle mouse events */
+}
+
+/* Offset layers along Z-axis and apply brightness shading for ambient occlusion */
+.logo-img.layer-1  { transform: translateZ(0px); }
+.logo-img.layer-2  { transform: translateZ(-0.4px); filter: brightness(0.96); }
+.logo-img.layer-3  { transform: translateZ(-0.8px); filter: brightness(0.92); }
+.logo-img.layer-4  { transform: translateZ(-1.2px); filter: brightness(0.88); }
+.logo-img.layer-5  { transform: translateZ(-1.6px); filter: brightness(0.84); }
+.logo-img.layer-6  { transform: translateZ(-2.0px); filter: brightness(0.80); }
+.logo-img.layer-7  { transform: translateZ(-2.4px); filter: brightness(0.76); }
+.logo-img.layer-8  { transform: translateZ(-2.8px); filter: brightness(0.72); }
+.logo-img.layer-9  { transform: translateZ(-3.2px); filter: brightness(0.68); }
+.logo-img.layer-10 { transform: translateZ(-3.6px); filter: brightness(0.64); }
+
+/* Continuous 360-degree rotation animation */
+@keyframes rotate3DContinuous {
+    0% {
+        transform: perspective(800px) rotateY(0deg);
+    }
+    100% {
+        transform: perspective(800px) rotateY(360deg);
+    }
+}
+
+/* Dedicated 3D visualizer card styles */
+.visualizer-card-3d {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-premium);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.visualizer-3d-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    gap: 0.8rem;
+}
+
+.visualizer-3d-header .section-title {
+    margin-bottom: 0;
+    justify-content: center;
+}
+
+.speed-badge-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.speed-badge {
+    background: var(--color-green-light);
+    color: var(--color-green-dark);
+    border: 1.5px solid rgba(16, 185, 129, 0.2);
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.05);
+    display: inline-block;
+}
+
+.speed-badge.swp-badge {
+    background: var(--color-blue-light);
+    color: var(--color-blue-dark);
+    border: 1.5px solid rgba(37, 99, 235, 0.2);
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.05);
+}
+
+/* Floating animation for badge tooltips in SVG */
+@keyframes badgeBob {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-3.5px); }
+    100% { transform: translateY(0); }
+}
+
+.floating-badge {
+    animation: badgeBob 4s ease-in-out infinite;
+    transform-origin: center;
+}
+
+#cyl-1-badge { animation-delay: 0s; }
+#cyl-2-badge { animation-delay: 1.3s; }
+#cyl-3-badge { animation-delay: 2.6s; }
+
+/* 2x2 metrics grid card design */
+.results-summary-card {
+    background: #FFFFFF;
+}
+
+.results-metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 0.5rem;
+}
+
+.metric-box {
+    background: #FFFFFF;
+    border: 1.5px solid #F1F5F9;
+    border-radius: 16px;
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.metric-box:hover {
+    transform: translateY(-2.5px);
+    box-shadow: 0 12px 20px -3px rgba(0, 0, 0, 0.06), 0 4px 8px -2px rgba(0, 0, 0, 0.03);
+}
+
+.metric-box.metric-gold {
+    border-left: 4.5px solid var(--color-gold);
+}
+
+.metric-box.metric-blue {
+    border-left: 4.5px solid var(--color-blue);
+}
+
+.metric-box.metric-green {
+    border-left: 4.5px solid var(--color-green);
+}
+
+.metric-box.metric-teal {
+    border-left: 4.5px solid #0D9488;
+}
+
+.metric-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.35rem;
+}
+
+.metric-value {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--color-blue-dark);
+}
+
+.metric-box.metric-green .metric-value {
+    color: var(--color-green);
+}
+
+.metric-box.metric-teal .metric-value {
+    color: #0D9488;
+}
+
+/* Dynamic Wealth Plan Alerts */
+.alert-box {
+    display: flex;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    align-items: center;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.alert-box i {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.alert-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.alert-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-right: 0.25rem;
+}
+
+.alert-desc {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Success Alert (Growing, sustainable - Green background, blue shield) */
+.alert-box.success-alert {
+    background-color: #ECFDF5;
+    border-color: #D1FAE5;
+    color: #065F46;
+}
+.alert-box.success-alert i {
+    color: #3B82F6;
+}
+
+/* Warning Alert (Runs out - Red) */
+.alert-box.warning-alert {
+    background-color: #FEF2F2;
+    border-color: #FEE2E2;
+    color: #991B1B;
+}
+.alert-box.warning-alert i {
+    color: #EF4444;
+}
+
+/* Caution Alert (Declining capital - Yellow) */
+.alert-box.caution-alert {
+    background-color: #FFFBEB;
+    border-color: #FEF3C7;
+    color: #92400E;
+}
+.alert-box.caution-alert i {
+    color: #F5A623;
+}
+
+/* Info Alert (compounding tips - Blue) */
+.alert-box.info-alert {
+    background-color: #EFF6FF;
+    border-color: #DBEAFE;
+    color: #1E40AF;
+}
+.alert-box.info-alert i {
+    color: #3B82F6;
+}
+
+/* Graphics Card Styles */
+.graphics-card {
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 410px;
+}
+
+.graphics-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1.5rem;
+    gap: 1.2rem;
+}
+
+.graphics-tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2.5px solid transparent;
+    padding-bottom: 0.6rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.graphics-tab-btn:hover {
+    color: var(--color-text-primary);
+}
+
+.graphics-tab-btn.active {
+    color: var(--color-blue);
+    border-bottom-color: var(--color-blue);
+}
+
+.graphics-viewports {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.graphics-viewport {
+    display: none;
+    width: 100%;
+    height: 100%;
+    animation: fadeIn 0.4s ease;
+}
+
+.graphics-viewport.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.donut-chart-container {
+    width: 250px;
+    height: 250px;
+    position: relative;
+    margin: 0 auto;
+}
+
+/* 3D Visualizer styling */
+.visualizer-3d-wrapper {
+    width: 100%;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.scene-3d {
+    width: 100%;
+    height: 100%;
+}
+
+/* Hover effects & animations on 3D elements */
+.pillar-group {
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.pillar-group:hover {
+    transform: translateY(-5px);
+}
+
+/* Text floating above pillars */
+.pillar-group text {
+    user-select: none;
+    pointer-events: none;
+}
+
+#p-grow-arrow {
+    transform-origin: center;
+}
+
+.chart-disclaimer {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+    margin-top: 0.6rem;
+    text-align: center;
+}
+
+/* Bottom table section */
+.projection-table-section {
+    margin-top: 1rem;
+}
+
+.table-header-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.table-header-controls .section-title {
+    margin-bottom: 0;
+}
+
+.export-actions {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--color-text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 0.55rem 1.1rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+    background: #F8FAFC;
+    color: var(--color-text-primary);
+    border-color: var(--color-text-secondary);
+}
+
+/* Projection table design */
+.table-responsive-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.projection-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: right;
+}
+
+.projection-table th, .projection-table td {
+    padding: 0.9rem 1.2rem;
+}
+
+.projection-table th {
+    background-color: #F1F5F9;
+    color: var(--color-blue-dark);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    border-bottom: 1.5px solid var(--border-color);
+}
+
+.projection-table th:first-child, .projection-table td:first-child {
+    text-align: center;
+    font-weight: 600;
+}
+
+.projection-table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    background-color: #FFFFFF;
+    transition: background-color 0.15s ease;
+}
+
+.projection-table tbody tr:nth-child(even) {
+    background-color: #F8FAFC;
+}
+
+.projection-table tbody tr:hover {
+    background-color: var(--color-blue-light);
+}
+
+.projection-table tbody tr:last-child {
+    border-bottom: none;
+    font-weight: 700;
+    background-color: #EFF6FF !important;
+}
+
+/* Toast Notifications */
+.toast-notification {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #0B192C;
+    color: #FFFFFF;
+    padding: 0.85rem 1.6rem;
+    border-radius: var(--radius-md);
+    box-shadow: 0 10px 25px rgba(11, 25, 44, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    z-index: 1000;
+    transform: translateY(120px);
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.toast-notification.active {
+    transform: translateY(0);
+}
+
+.toast-icon {
+    color: var(--color-green);
+    font-size: 1.15rem;
+}
+
+.toast-message {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Footer layout */
+.app-footer {
+    background-color: #0B192C;
+    color: #94A3B8;
+    padding: 2.2rem 0;
+    margin-top: 4rem;
+    font-size: 0.85rem;
+    border-top: 3px solid var(--color-green);
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-links a {
+    color: #94A3B8;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #FFFFFF;
+}
+
+/* Print Stylesheet */
+@media print {
+    body {
+        background: #FFFFFF;
+        color: #000000;
+    }
+    .main-header, .nav-tabs, .hero-section, .input-card, .inputs-footer-actions, .graphics-tabs, .graphics-card, .export-actions, .app-footer, .toast-notification, .chart-disclaimer {
+        display: none !important;
+    }
+    .main-content {
+        padding: 0;
+    }
+    .calculator-grid {
+        grid-template-columns: 1fr;
+    }
+    .results-summary-card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        margin-bottom: 2rem;
+    }
+    .projection-table-section {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+    }
+    .projection-table th {
+        background-color: #E2E8F0 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+    .calculator-grid,
+    .bottom-results-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-title {
+        font-size: 1.9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.2rem;
+    }
+    .nav-tabs {
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+        justify-content: flex-start;
+        padding: 0.25rem;
+        -webkit-overflow-scrolling: touch;
+    }
+    .tab-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+        flex-shrink: 0;
+        flex: 1;
+        text-align: center;
+    }
+    .hero-title {
+        font-size: 1.6rem;
+        padding: 0 0.5rem;
+    }
+    .hero-subtitle {
+        font-size: 0.95rem;
+        padding: 0 0.5rem;
+        margin-top: 0.5rem;
+    }
+    .main-content {
+        padding: 1.2rem 0;
+    }
+    .content-container, .header-container, .footer-container {
+        width: 94%;
+    }
+    .calculator-card {
+        padding: 1.5rem;
+    }
+    .results-metrics-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+    .footer-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-3d-container {
+        width: 110px;
+        height: 45px;
+    }
+    .calculator-card {
+        padding: 1.15rem;
+        border-radius: var(--radius-md);
+    }
+    .section-title {
+        font-size: 1.2rem;
+        margin-bottom: 1.4rem;
+    }
+    .input-wrapper {
+        margin-bottom: 1.4rem;
+    }
+    .input-labels {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.4rem;
+    }
+    .input-box-wrapper {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .input-box-wrapper input {
+        width: 100%;
+        text-align: right;
+    }
+    .inputs-footer-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.8rem;
+    }
+    .inputs-footer-actions button, .inputs-footer-actions .btn-link {
+        width: 100%;
+        justify-content: center;
+        padding: 0.75rem 1rem;
+    }
+    .visualizer-3d-wrapper {
+        height: 220px;
+    }
+    .projection-table th, .projection-table td {
+        padding: 0.5rem 0.35rem;
+        font-size: 0.75rem;
+    }
+    .alert-box {
+        padding: 0.9rem;
+        gap: 0.7rem;
+    }
+    .alert-title {
+        font-size: 0.85rem;
+    }
+    .alert-desc {
+        font-size: 0.78rem;
+    }
+    .wealth-education-section {
+        padding: 1.2rem;
+    }
+    .education-box {
+        padding: 1.2rem;
+    }
+
+    .export-actions {
+        width: 100%;
+    }
+    .export-actions button {
+        flex: 1;
+        justify-content: center;
+    }
+    .graphics-tabs {
+        gap: 0.8rem;
+    }
+    .graphics-tab-btn {
+        font-size: 0.82rem;
+        padding-bottom: 0.4rem;
+    }
+}
+
+/* Centering Wealth Breakdown Title */
+#results-card-title {
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Wealth Education Section Styling */
+.wealth-education-section {
+    margin-top: 2.5rem;
+    padding: 2.5rem;
+}
+
+.section-subtitle-edu {
+    color: var(--color-text-secondary);
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+    margin-top: -0.5rem;
+}
+
+.education-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 2rem;
+}
+
+.education-box {
+    background: #FFFFFF;
+    border: 1.5px solid #F1F5F9;
+    border-radius: 16px;
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+    max-width: 850px;
+}
+
+.education-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -4px rgba(11, 25, 44, 0.08), 0 4px 12px -2px rgba(11, 25, 44, 0.04);
+}
+
+.education-box.border-green {
+    border-top: 5px solid var(--color-green);
+}
+
+.education-box.border-blue {
+    border-top: 5px solid var(--color-blue);
+}
+
+.education-box.border-gold {
+    border-top: 5px solid var(--color-gold);
+}
+
+.edu-icon-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.edu-icon-header i {
+    font-size: 1.6rem;
+}
+
+.edu-icon-header h3 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-blue-dark);
+}
+
+.edu-desc {
+    color: var(--color-text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.edu-list {
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding-left: 0;
+}
+
+.edu-list li {
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    position: relative;
+    padding-left: 1.2rem;
+    line-height: 1.45;
+}
+
+.edu-list li::before {
+    content: "•";
+    color: var(--color-blue);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+    position: absolute;
+    left: 0.8rem;
+}
+
+.education-box.border-green .edu-list li::before {
+    color: var(--color-green);
+}
+
+.education-box.border-gold .edu-list li::before {
+    color: var(--color-gold);
+}
+
+/* Responsiveness for education grid */
+@media (max-width: 1024px) {
+    .education-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+/* Inputs Column Wrapper */
+.inputs-column {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Premium Educational Guide Elements */
+.edu-points {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+}
+
+.edu-point-item {
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
+}
+
+.edu-point-bullet {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.edu-point-item:hover .edu-point-bullet {
+    transform: scale(1.15) rotate(8deg);
+}
+
+.bullet-green {
+    background-color: var(--color-green-light);
+    color: var(--color-green);
+}
+
+.bullet-blue {
+    background-color: var(--color-blue-light);
+    color: var(--color-blue);
+}
+
+.bullet-gold {
+    background-color: var(--color-gold-light);
+    color: var(--color-gold);
+}
+
+.edu-point-text strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-blue-dark);
+    margin-bottom: 0.2rem;
+}
+
+.edu-point-text span {
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+    display: block;
+}
+
+/* Mobile adjustments for educational section */
+@media (max-width: 480px) {
+    .edu-point-item {
+        gap: 0.8rem;
+    }
+    .edu-point-bullet {
+        width: 28px;
+        height: 28px;
+        font-size: 0.82rem;
+    }
+    .edu-point-text strong {
+        font-size: 0.88rem;
+    }
+    .edu-point-text span {
+        font-size: 0.8rem;
+    }
+}
+
+
+</style>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-wrapper">
+        
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-container">
+                <!-- AlphaNifty Logo in SVG -->
+                <div class="logo-container">
+                    <a href="#" class="logo-link" id="logo-home">
+                        <div class="logo-3d-container">
+                            <img src="logo-transparent.png" alt="AlphaNifty Logo" class="logo-img layer-1">
+                            <img src="logo-transparent.png" alt="AlphaNifty Logo" class="logo-img layer-2">
+                            <img src="logo-transparent.png" alt="AlphaNifty Logo" class="logo-img layer-3">
+                            <img src="logo-transparent.png" alt="AlphaNifty Logo" class="logo-img layer-4">
+                            <img src="logo-transparent.png" alt="AlphaNifty Logo" class="logo-img layer-5">
+                            <img src="logo-transparent.png" alt="AlphaNifty Logo" class="logo-img layer-6">
+                            <img src="logo-transparent.png" alt="AlphaNifty Logo" class="logo-img layer-7">
+                            <img src="logo-transparent.png" alt="AlphaNifty Logo" class="logo-img layer-8">
+                            <img src="logo-transparent.png" alt="AlphaNifty Logo" class="logo-img layer-9">
+                            <img src="logo-transparent.png" alt="AlphaNifty Logo" class="logo-img layer-10">
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Main Nav Tabs -->
+                <nav class="nav-tabs">
+                    <button class="tab-btn active" id="tab-sip" onclick="switchTab('sip')">
+                        <i class="fa-solid fa-chart-line"></i> SIP Calculator
+                    </button>
+                    <button class="tab-btn" id="tab-swp" onclick="switchTab('swp')">
+                        <i class="fa-solid fa-hand-holding-dollar"></i> SWP Calculator
+                    </button>
+                    <button class="tab-btn" id="tab-lumpsum" onclick="switchTab('lumpsum')">
+                        <i class="fa-solid fa-coins"></i> Lumpsum Calculator
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <main class="main-content">
+            <div class="content-container">
+                
+                <!-- Hero Info & Welcome -->
+                <section class="hero-section">
+                    <h1 class="hero-title" id="hero-title">Systematic Investment Plan <span class="text-green">SIP Calculator</span></h1>
+                    <p class="hero-subtitle" id="hero-subtitle">Plan your regular monthly investments, leverage the compounding power of annual step-ups, and visualize your future wealth growth in real-time.</p>
+                </section>
+
+                <div class="calculator-grid">
+                    
+                    <!-- LEFT COLUMN: INPUTS -->
+                    <div class="inputs-column">
+                        <div class="calculator-card input-card">
+                        
+                        <!-- SIP INPUT CONTAINER -->
+                        <div id="sip-inputs" class="inputs-group active">
+                            <h2 class="section-title"><i class="fa-solid fa-chart-line text-green"></i> SIP Parameters</h2>
+                            
+                            <!-- Monthly Investment -->
+                            <div class="input-wrapper">
+                                <div class="input-labels">
+                                    <label for="sip-monthly-slider">Monthly Investment</label>
+                                    <div class="input-box-wrapper">
+                                        <span class="currency-prefix">₹</span>
+                                        <input type="number" id="sip-monthly-value" min="500" max="1000000" step="500" value="25000">
+                                    </div>
+                                </div>
+                                <input type="range" id="sip-monthly-slider" class="styled-slider green-slider" min="500" max="1000000" step="500" value="25000">
+                                <div class="slider-limits">
+                                    <span>₹500</span>
+                                    <span>₹10,00,000</span>
+                                </div>
+                            </div>
+
+                            <!-- Expected Return -->
+                            <div class="input-wrapper">
+                                <div class="input-labels">
+                                    <label for="sip-return-slider">Expected Return (p.a.)</label>
+                                    <div class="input-box-wrapper">
+                                        <input type="number" id="sip-return-value" min="1" max="30" step="0.1" value="12">
+                                        <span class="currency-suffix">%</span>
+                                    </div>
+                                </div>
+                                <input type="range" id="sip-return-slider" class="styled-slider blue-slider" min="1" max="30" step="0.5" value="12">
+                                <div class="slider-limits">
+                                    <span>1%</span>
+                                    <span>30%</span>
+                                </div>
+                            </div>
+
+                            <!-- Time Period -->
+                            <div class="input-wrapper">
+                                <div class="input-labels">
+                                    <label for="sip-years-slider">Time Period</label>
+                                    <div class="input-box-wrapper">
+                                        <input type="number" id="sip-years-value" min="1" max="40" step="1" value="15">
+                                        <span class="currency-suffix">Year</span>
+                                    </div>
+                                </div>
+                                <input type="range" id="sip-years-slider" class="styled-slider gold-slider" min="1" max="40" step="1" value="15">
+                                <div class="slider-limits">
+                                    <span>1 Year</span>
+                                    <span>40 Years</span>
+                                </div>
+                            </div>
+
+                            <!-- Step-Up SIP Controls -->
+                            <div class="step-up-toggle-card">
+                                <div class="toggle-header">
+                                    <div class="toggle-info">
+                                        <span class="toggle-title">Annual Step-Up SIP</span>
+                                        <span class="toggle-desc">Increase your investment yearly to outpace inflation and build wealth faster.</span>
+                                    </div>
+                                    <label class="switch">
+                                        <input type="checkbox" id="sip-stepup-toggle" checked>
+                                        <span class="slider round"></span>
+                                    </label>
+                                </div>
+                                
+                                <div id="sip-stepup-controls" class="stepup-inputs-body active">
+                                    <div class="step-type-tabs">
+                                        <button class="step-type-btn active" id="step-type-percent" onclick="toggleStepUpType('percent')">Percentage (%)</button>
+                                        <button class="step-type-btn" id="step-type-fixed" onclick="toggleStepUpType('fixed')">Fixed Amount (₹)</button>
+                                    </div>
+
+                                    <!-- Step-Up Percentage -->
+                                    <div class="input-wrapper" id="step-percent-wrapper">
+                                        <div class="input-labels">
+                                            <label for="sip-step-percent-slider">Annual Increase (%)</label>
+                                            <div class="input-box-wrapper">
+                                                <input type="number" id="sip-step-percent-value" min="0" max="50" step="1" value="10">
+                                                <span class="currency-suffix">%</span>
+                                            </div>
+                                        </div>
+                                        <input type="range" id="sip-step-percent-slider" class="styled-slider green-slider" min="0" max="50" step="1" value="10">
+                                        <div class="slider-limits">
+                                            <span>0%</span>
+                                            <span>50%</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Step-Up Fixed Amount -->
+                                    <div class="input-wrapper hidden" id="step-fixed-wrapper">
+                                        <div class="input-labels">
+                                            <label for="sip-step-fixed-slider">Annual Increase (₹)</label>
+                                            <div class="input-box-wrapper">
+                                                <span class="currency-prefix">₹</span>
+                                                <input type="number" id="sip-step-fixed-value" min="500" max="100000" step="500" value="2000">
+                                            </div>
+                                        </div>
+                                        <input type="range" id="sip-step-fixed-slider" class="styled-slider green-slider" min="500" max="100000" step="500" value="2000">
+                                        <div class="slider-limits">
+                                            <span>₹500</span>
+                                            <span>₹1,00,000</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SWP INPUT CONTAINER -->
+                        <div id="swp-inputs" class="inputs-group">
+                            <h2 class="section-title"><i class="fa-solid fa-hand-holding-dollar text-blue"></i> SWP Parameters</h2>
+                            
+                            <!-- Total Investment -->
+                            <div class="input-wrapper">
+                                <div class="input-labels">
+                                    <label for="swp-total-slider">Total Investment</label>
+                                    <div class="input-box-wrapper">
+                                        <span class="currency-prefix">₹</span>
+                                        <input type="number" id="swp-total-value" min="50000" max="100000000" step="50000" value="5000000">
+                                    </div>
+                                </div>
+                                <input type="range" id="swp-total-slider" class="styled-slider green-slider" min="50000" max="20000000" step="50000" value="5000000">
+                                <div class="slider-limits">
+                                    <span>₹50K</span>
+                                    <span>₹2 Cr</span>
+                                </div>
+                            </div>
+
+                            <!-- Monthly Withdrawal -->
+                            <div class="input-wrapper">
+                                <div class="input-labels">
+                                    <label for="swp-withdraw-slider">Monthly Withdrawal</label>
+                                    <div class="input-box-wrapper">
+                                        <span class="currency-prefix">₹</span>
+                                        <input type="number" id="swp-withdraw-value" min="500" max="1000000" step="500" value="30000">
+                                    </div>
+                                </div>
+                                <input type="range" id="swp-withdraw-slider" class="styled-slider blue-slider" min="500" max="200000" step="500" value="30000">
+                                <div class="slider-limits">
+                                    <span>₹500</span>
+                                    <span>₹2L</span>
+                                </div>
+                            </div>
+
+                            <!-- Expected Return -->
+                            <div class="input-wrapper">
+                                <div class="input-labels">
+                                    <label for="swp-return-slider">Expected Return (p.a.)</label>
+                                    <div class="input-box-wrapper">
+                                        <input type="number" id="swp-return-value" min="1" max="30" step="0.1" value="8">
+                                        <span class="currency-suffix">%</span>
+                                    </div>
+                                </div>
+                                <input type="range" id="swp-return-slider" class="styled-slider blue-slider" min="1" max="30" step="0.5" value="8">
+                                <div class="slider-limits">
+                                    <span>1%</span>
+                                    <span>30%</span>
+                                </div>
+                            </div>
+
+                            <!-- Inflation Rate -->
+                            <div class="input-wrapper">
+                                <div class="input-labels">
+                                    <label for="swp-inflation-slider">Annual Inflation (Withdrawal Step-Up)</label>
+                                    <div class="input-box-wrapper">
+                                        <input type="number" id="swp-inflation-value" min="0" max="15" step="0.1" value="6">
+                                        <span class="currency-suffix">%</span>
+                                    </div>
+                                </div>
+                                <input type="range" id="swp-inflation-slider" class="styled-slider gold-slider" min="0" max="15" step="0.5" value="6">
+                                <div class="slider-limits">
+                                    <span>0% (Flat)</span>
+                                    <span>15% Inflation</span>
+                                </div>
+                                <p class="input-help-text">Increases monthly withdrawals by this percentage annually to preserve buying power.</p>
+                            </div>
+
+                            <!-- Time Period -->
+                            <div class="input-wrapper">
+                                <div class="input-labels">
+                                    <label for="swp-years-slider">Time Period</label>
+                                    <div class="input-box-wrapper">
+                                        <input type="number" id="swp-years-value" min="1" max="40" step="1" value="20">
+                                        <span class="currency-suffix">Year</span>
+                                    </div>
+                                </div>
+                                <input type="range" id="swp-years-slider" class="styled-slider gold-slider" min="1" max="40" step="1" value="20">
+                                <div class="slider-limits">
+                                    <span>1 Year</span>
+                                    <span>40 Years</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- LUMPSUM INPUT CONTAINER -->
+                        <div id="lumpsum-inputs" class="inputs-group">
+                            <h2 class="section-title"><i class="fa-solid fa-coins text-gold"></i> Lumpsum Parameters</h2>
+                            
+                            <!-- Total Investment -->
+                            <div class="input-wrapper">
+                                <div class="input-labels">
+                                    <label for="lumpsum-total-slider">Total Investment</label>
+                                    <div class="input-box-wrapper">
+                                        <span class="currency-prefix">₹</span>
+                                        <input type="number" id="lumpsum-total-value" min="10000" max="50000000" step="10000" value="500000">
+                                    </div>
+                                </div>
+                                <input type="range" id="lumpsum-total-slider" class="styled-slider green-slider" min="10000" max="10000000" step="10000" value="500000">
+                                <div class="slider-limits">
+                                    <span>₹10K</span>
+                                    <span>₹1 Cr</span>
+                                </div>
+                            </div>
+
+                            <!-- Expected Return -->
+                            <div class="input-wrapper">
+                                <div class="input-labels">
+                                    <label for="lumpsum-return-slider">Expected Return (p.a.)</label>
+                                    <div class="input-box-wrapper">
+                                        <input type="number" id="lumpsum-return-value" min="1" max="30" step="0.1" value="12">
+                                        <span class="currency-suffix">%</span>
+                                    </div>
+                                </div>
+                                <input type="range" id="lumpsum-return-slider" class="styled-slider blue-slider" min="1" max="30" step="0.5" value="12">
+                                <div class="slider-limits">
+                                    <span>1%</span>
+                                    <span>30%</span>
+                                </div>
+                            </div>
+
+                            <!-- Time Period -->
+                            <div class="input-wrapper">
+                                <div class="input-labels">
+                                    <label for="lumpsum-years-slider">Time Period</label>
+                                    <div class="input-box-wrapper">
+                                        <input type="number" id="lumpsum-years-value" min="1" max="40" step="1" value="15">
+                                        <span class="currency-suffix">Year</span>
+                                    </div>
+                                </div>
+                                <input type="range" id="lumpsum-years-slider" class="styled-slider gold-slider" min="1" max="40" step="1" value="15">
+                                <div class="slider-limits">
+                                    <span>1 Year</span>
+                                    <span>40 Years</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions bar -->
+                        <div class="inputs-footer-actions">
+                            <button id="btn-share" class="btn-secondary" onclick="shareCalculation()">
+                                <i class="fa-solid fa-share-nodes"></i> Share Link
+                            </button>
+                            <button id="btn-reset" class="btn-link" onclick="resetInputs()">
+                                        <i class="fa-solid fa-rotate-left"></i> Reset
+                            </button>
+                        </div>
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT COLUMN: RESULTS & 3D INFOGRAPHICS -->
+                    <div class="results-column">
+                        
+                        <!-- 3D CYLINDER COMPUNDING VISUALIZER CARD (Always Visible) -->
+                        <div class="calculator-card visualizer-card-3d">
+                            <div class="visualizer-3d-header">
+                                <h2 class="section-title"><i class="fa-solid fa-cube text-green"></i> Wealth Projection</h2>
+                                <div class="speed-badge-wrapper">
+                                    <span id="txt-compounding-speed" class="speed-badge font-outfit">1.0x Growth</span>
+                                </div>
+                            </div>
+                            
+                            <div class="visualizer-3d-wrapper">
+                                <div class="scene-3d">
+                                    <!-- SVG cylinder growth visualizer -->
+                                    <svg id="svg-3d-infographic" viewBox="0 0 500 285" width="100%" height="100%">
+                                        <defs>
+                                            <!-- Radial Contact Shadow Gradient -->
+                                            <radialGradient id="contactShadow" cx="50%" cy="50%" r="50%">
+                                                <stop offset="0%" stop-color="#0F172A" stop-opacity="0.25" />
+                                                <stop offset="55%" stop-color="#0F172A" stop-opacity="0.08" />
+                                                <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
+                                            </radialGradient>
+
+                                            <!-- Radial Floor Glow (spotlight under cylinders) -->
+                                            <radialGradient id="floorGlow" cx="50%" cy="75%" r="60%">
+                                                <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.5" />
+                                                <stop offset="50%" stop-color="#F1F5F9" stop-opacity="0.2" />
+                                                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+                                            </radialGradient>
+                                            
+                                            <!-- Cylinder Gold Gradients (Realistic Specular Highlight at 72%) -->
+                                            <linearGradient id="cylGoldSide" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                <stop offset="0%" stop-color="#7A4E00" />
+                                                <stop offset="35%" stop-color="#D48800" />
+                                                <stop offset="60%" stop-color="#F5A623" />
+                                                <stop offset="71%" stop-color="#FFEFA3" />
+                                                <stop offset="75%" stop-color="#FFEFA3" />
+                                                <stop offset="82%" stop-color="#F5A623" />
+                                                <stop offset="100%" stop-color="#6E4400" />
+                                            </linearGradient>
+                                            <linearGradient id="cylGoldTop" x1="0%" y1="100%" x2="100%" y2="0%">
+                                                <stop offset="0%" stop-color="#D48800" />
+                                                <stop offset="100%" stop-color="#FFE082" />
+                                            </linearGradient>
+                                            
+                                            <!-- Cylinder Blue Gradients (Realistic Specular Highlight at 72%) -->
+                                            <linearGradient id="cylBlueSide" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                <stop offset="0%" stop-color="#0F2459" />
+                                                <stop offset="35%" stop-color="#1B4DA1" />
+                                                <stop offset="60%" stop-color="#2563EB" />
+                                                <stop offset="71%" stop-color="#D6E4FF" />
+                                                <stop offset="75%" stop-color="#D6E4FF" />
+                                                <stop offset="82%" stop-color="#2563EB" />
+                                                <stop offset="100%" stop-color="#0E2152" />
+                                            </linearGradient>
+                                            <linearGradient id="cylBlueTop" x1="0%" y1="100%" x2="100%" y2="0%">
+                                                <stop offset="0%" stop-color="#1D4ED8" />
+                                                <stop offset="100%" stop-color="#93C5FD" />
+                                            </linearGradient>
+                                            
+                                            <!-- Cylinder Green Gradients (Realistic Specular Highlight at 72%) -->
+                                            <linearGradient id="cylGreenSide" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                <stop offset="0%" stop-color="#013A2B" />
+                                                <stop offset="35%" stop-color="#078C64" />
+                                                <stop offset="60%" stop-color="#10B981" />
+                                                <stop offset="71%" stop-color="#C6F6D5" />
+                                                <stop offset="75%" stop-color="#C6F6D5" />
+                                                <stop offset="82%" stop-color="#10B981" />
+                                                <stop offset="100%" stop-color="#013628" />
+                                            </linearGradient>
+                                            <linearGradient id="cylGreenTop" x1="0%" y1="100%" x2="100%" y2="0%">
+                                                <stop offset="0%" stop-color="#047857" />
+                                                <stop offset="100%" stop-color="#A7F3D0" />
+                                            </linearGradient>
+
+                                            <!-- Grid Floor Clip Path -->
+                                            <clipPath id="gridClip">
+                                                <rect x="0" y="200" width="500" height="75" />
+                                            </clipPath>
+                                        </defs>
+
+                                        <!-- Floor Glow Spotlight Background -->
+                                        <rect x="0" y="195" width="500" height="85" fill="url(#floorGlow)" />
+
+                                        <!-- Perspective Grid Floor -->
+                                        <g clip-path="url(#gridClip)" stroke="#E2E8F0" stroke-width="1.2" opacity="0.75">
+                                            <!-- Horizontal Grid Lines -->
+                                            <line x1="0" y1="205" x2="500" y2="205" stroke-width="0.8" />
+                                            <line x1="0" y1="213" x2="500" y2="213" stroke-width="0.9" />
+                                            <line x1="0" y1="222" x2="500" y2="222" stroke-width="1.0" />
+                                            <line x1="0" y1="233" x2="500" y2="233" stroke-width="1.1" />
+                                            <line x1="0" y1="246" x2="500" y2="246" stroke-width="1.2" />
+                                            <line x1="0" y1="261" x2="500" y2="261" stroke-width="1.3" />
+                                            <line x1="0" y1="278" x2="500" y2="278" stroke-width="1.4" />
+
+                                            <!-- Converging Radial Lines -->
+                                            <line x1="250" y1="90" x2="-120" y2="285" />
+                                            <line x1="250" y1="90" x2="-20" y2="285" />
+                                            <line x1="250" y1="90" x2="70" y2="285" />
+                                            <line x1="250" y1="90" x2="140" y2="285" />
+                                            <line x1="250" y1="90" x2="200" y2="285" />
+                                            <line x1="250" y1="90" x2="250" y2="285" stroke-width="1.5" />
+                                            <line x1="250" y1="90" x2="300" y2="285" />
+                                            <line x1="250" y1="90" x2="360" y2="285" />
+                                            <line x1="250" y1="90" x2="430" y2="285" />
+                                            <line x1="250" y1="90" x2="520" y2="285" />
+                                            <line x1="250" y1="90" x2="620" y2="285" />
+                                        </g>
+
+                                        <!-- 1. INVESTED CYLINDER (Gold) -->
+                                        <g id="cyl-1" class="pillar-group">
+                                            <ellipse id="cyl-1-shadow" cx="120" cy="232" rx="34" ry="12" fill="url(#contactShadow)" />
+                                            <path id="cyl-1-side" d="M 90,230 A 30,12 0 0,0 150,230 L 150,140 A 30,12 0 0,1 90,140 Z" fill="url(#cylGoldSide)" />
+                                            <ellipse id="cyl-1-top" cx="120" cy="140" rx="30" ry="12" fill="url(#cylGoldTop)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+                                            
+                                            <!-- Floating Value Tooltip -->
+                                            <g id="cyl-1-badge" class="floating-badge">
+                                                <rect x="78" y="98" width="84" height="22" rx="11" fill="#FFFFFF" stroke="#F5A623" stroke-width="1.5" style="filter: drop-shadow(0px 2px 6px rgba(245,166,35,0.18));" />
+                                                <text x="120" y="113" font-family="'Outfit'" font-size="10.5" font-weight="700" fill="#B38F00" text-anchor="middle">₹0</text>
+                                            </g>
+                                            <text id="lbl-pillar-1" x="120" y="262" font-family="'Outfit'" font-size="12" fill="#64748B" font-weight="700" text-anchor="middle" letter-spacing="0.05em">INVESTED</text>
+                                        </g>
+
+                                        <!-- 2. WITHDRAWN / RETURNS CYLINDER (Blue) -->
+                                        <g id="cyl-2" class="pillar-group">
+                                            <ellipse id="cyl-2-shadow" cx="250" cy="232" rx="34" ry="12" fill="url(#contactShadow)" />
+                                            <path id="cyl-2-side" d="M 220,230 A 30,12 0 0,0 280,230 L 280,190 A 30,12 0 0,1 220,190 Z" fill="url(#cylBlueSide)" />
+                                            <ellipse id="cyl-2-top" cx="250" cy="190" rx="30" ry="12" fill="url(#cylBlueTop)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+                                            
+                                            <!-- Floating Value Tooltip -->
+                                            <g id="cyl-2-badge" class="floating-badge">
+                                                <rect x="208" y="148" width="84" height="22" rx="11" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" style="filter: drop-shadow(0px 2px 6px rgba(37,99,235,0.18));" />
+                                                <text x="250" y="163" font-family="'Outfit'" font-size="10.5" font-weight="700" fill="#2563EB" text-anchor="middle">₹0</text>
+                                            </g>
+                                            <text id="lbl-pillar-2" x="250" y="262" font-family="'Outfit'" font-size="12" fill="#64748B" font-weight="700" text-anchor="middle" letter-spacing="0.05em">WITHDRAWN</text>
+                                        </g>
+
+                                        <!-- 3. WEALTH CYLINDER (Green) -->
+                                        <g id="cyl-3" class="pillar-group">
+                                            <ellipse id="cyl-3-shadow" cx="380" cy="232" rx="34" ry="12" fill="url(#contactShadow)" />
+                                            <path id="cyl-3-side" d="M 350,230 A 30,12 0 0,0 410,230 L 410,90 A 30,12 0 0,1 350,90 Z" fill="url(#cylGreenSide)" />
+                                            <ellipse id="cyl-3-top" cx="380" cy="90" rx="30" ry="12" fill="url(#cylGreenTop)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" />
+                                            
+                                            <!-- Floating Value Tooltip -->
+                                            <g id="cyl-3-badge" class="floating-badge">
+                                                <rect x="338" y="48" width="84" height="22" rx="11" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5" style="filter: drop-shadow(0px 2px 6px rgba(16,185,129,0.18));" />
+                                                <text x="380" y="63" font-family="'Outfit'" font-size="10.5" font-weight="700" fill="#059669" text-anchor="middle">₹0</text>
+                                            </g>
+                                            <text id="lbl-pillar-3" x="380" y="262" font-family="'Outfit'" font-size="12" fill="#64748B" font-weight="700" text-anchor="middle" letter-spacing="0.05em">WEALTH</text>
+                                        </g>
+                                    </svg>
+                                </div>
+                            </div>
+                            <p class="chart-disclaimer"><i class="fa-solid fa-chart-simple text-green"></i> Visual heights reflect active wealth scaling and speed of compound interest.</p>
+                            
+                            <!-- Dynamic Suggestions Banner Box below 3D pillars -->
+                            <div id="visualization-alert-box" class="alert-box hidden" style="margin-top: 1.25rem;">
+                                <i id="visualization-alert-icon" class="fa-solid"></i>
+                                <div class="alert-content">
+                                    <span id="visualization-alert-title" class="alert-title font-outfit"></span>
+                                    <span id="visualization-alert-desc" class="alert-desc"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM RESULTS SECTION: WEALTH BREAKDOWN & GRAPHICS -->
+                <div class="bottom-results-grid">
+                    <!-- KEY NUMBERS SUMMARY CARD (2x2 Grid) -->
+                    <div class="calculator-card results-summary-card">
+                        <h2 class="section-title" id="results-card-title">Wealth Breakdown</h2>
+                        
+                        <div class="results-metrics-grid">
+                            <div class="metric-box metric-gold">
+                                <span class="metric-label" id="lbl-metric-1">Total Invested</span>
+                                <span class="metric-value font-outfit" id="val-metric-1">₹0</span>
+                            </div>
+                            <div class="metric-box metric-blue">
+                                <span class="metric-label" id="lbl-metric-2">Est. Returns</span>
+                                <span class="metric-value font-outfit" id="val-metric-2">₹0</span>
+                            </div>
+                            <div class="metric-box metric-green">
+                                <span class="metric-label" id="lbl-metric-3">Total Wealth</span>
+                                <span class="metric-value font-outfit" id="val-metric-3">₹0</span>
+                            </div>
+                            <div class="metric-box metric-teal">
+                                <span class="metric-label" id="lbl-metric-4">Growth Multiplier</span>
+                                <span class="metric-value font-outfit" id="val-metric-4">0.0x</span>
+                            </div>
+                        </div>
+ 
+                        <!-- Dynamic Caution/Safe Indicator Box -->
+                        <div id="calculator-alert-box" class="alert-box hidden">
+                            <i id="calculator-alert-icon" class="fa-solid"></i>
+                            <div class="alert-content">
+                                <span class="alert-title" id="calculator-alert-title">Plan Sustainability</span>
+                                <span class="alert-desc" id="calculator-alert-desc">Plan calculations status.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GRAPHICS CARD (CHARTS ONLY) -->
+                    <div class="calculator-card graphics-card">
+                        
+                        <div class="graphics-tabs">
+                            <button class="graphics-tab-btn active" id="gt-chart" onclick="switchGraphicsTab('chart')">
+                                <i class="fa-solid fa-chart-area"></i> Growth Chart
+                            </button>
+                            <button class="graphics-tab-btn" id="gt-donut" onclick="switchGraphicsTab('donut')">
+                                <i class="fa-solid fa-chart-pie"></i> Distribution
+                            </button>
+                        </div>
+
+                        <div class="graphics-viewports">
+                            <!-- Chart.js Growth Area Chart -->
+                            <div id="viewport-chart" class="graphics-viewport active">
+                                <canvas id="growthLineChart"></canvas>
+                            </div>
+
+                            <!-- Chart.js Doughnut Chart -->
+                            <div id="viewport-donut" class="graphics-viewport">
+                                <div class="donut-chart-container">
+                                    <canvas id="distributionDonutChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM SECTION: PROJECTION TABLE & EXPORTS -->
+                <section class="projection-table-section calculator-card">
+                    <div class="table-header-controls">
+                        <h2 class="section-title"><i class="fa-solid fa-table-list text-blue"></i> Year-by-Year Growth Table</h2>
+                        <div class="export-actions">
+                            <button class="btn-outline" onclick="exportCSV()">
+                                <i class="fa-solid fa-file-csv"></i> Export CSV
+                            </button>
+                            <button class="btn-outline" onclick="window.print()">
+                                <i class="fa-solid fa-file-pdf"></i> PDF Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Projection Table -->
+                    <div class="table-responsive-wrapper">
+                        <table class="projection-table" id="table-projections">
+                            <thead>
+                                <tr id="table-head-row">
+                                    <!-- Dynamic header injection depending on mode -->
+                                    <th>Year</th>
+                                    <th>Monthly Investment</th>
+                                    <th>Investment (Annual)</th>
+                                    <th>Total Invested</th>
+                                    <th>Interest Earned</th>
+                                    <th>Closing Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <!-- Dynamic rows injection -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- EDUCATIONAL INFORMATIONAL SECTION: SIP, SWP, LUMPSUM -->
+                <section class="wealth-education-section calculator-card">
+                    <h2 class="section-title"><i class="fa-solid fa-graduation-cap text-green"></i> Understanding Wealth Builders</h2>
+                    <p class="section-subtitle-edu">Explore the mathematical mechanics of SIP, SWP, and Lumpsum investments to design your ultimate financial roadmap.</p>
+                    
+                    <div class="education-grid">
+                        <!-- SIP Info Card -->
+                        <div class="education-box border-green" id="edu-sip">
+                            <div class="edu-icon-header">
+                                <i class="fa-solid fa-chart-line text-green"></i>
+                                <h3>SIP (Systematic Investment Plan)</h3>
+                            </div>
+                            <p class="edu-desc">SIP is a disciplined method of investing fixed sums regularly (monthly) into mutual funds. It promotes financial habit-forming and unlocks the dual engines of financial growth:</p>
+                            <div class="edu-points">
+                                <div class="edu-point-item">
+                                    <span class="edu-point-bullet bullet-green"><i class="fa-solid fa-scale-balanced"></i></span>
+                                    <div class="edu-point-text">
+                                        <strong>Rupee Cost Averaging:</strong>
+                                        <span>Automatically buys more units when prices are low and fewer when high, averaging out volatility without timing the market.</span>
+                                    </div>
+                                </div>
+                                <div class="edu-point-item">
+                                    <span class="edu-point-bullet bullet-green"><i class="fa-solid fa-cubes"></i></span>
+                                    <div class="edu-point-text">
+                                        <strong>Compounding Engine:</strong>
+                                        <span>Reinvesting returns builds a snowball effect, accelerating wealth over long horizons.</span>
+                                    </div>
+                                </div>
+                                <div class="edu-point-item">
+                                    <span class="edu-point-bullet bullet-green"><i class="fa-solid fa-circle-arrow-up"></i></span>
+                                    <div class="edu-point-text">
+                                        <strong>Annual Step-Up:</strong>
+                                        <span>Increasing your monthly contribution by even 5-10% annually (Step-Up) can multiply your final corpus dramatically.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SWP Info Card -->
+                        <div class="education-box border-blue" id="edu-swp">
+                            <div class="edu-icon-header">
+                                <i class="fa-solid fa-hand-holding-dollar text-blue"></i>
+                                <h3>SWP (Systematic Withdrawal Plan)</h3>
+                            </div>
+                            <p class="edu-desc">SWP is the inverse of SIP. It allows you to invest a lumpsum amount and withdraw a fixed amount regularly (monthly) while the remaining balance continues compounding:</p>
+                            <div class="edu-points">
+                                <div class="edu-point-item">
+                                    <span class="edu-point-bullet bullet-blue"><i class="fa-solid fa-money-bill-transfer"></i></span>
+                                    <div class="edu-point-text">
+                                        <strong>Passive Cash Flow:</strong>
+                                        <span>Ideal for retirement or regular income needs, providing stable cash flows without depleting your capital all at once.</span>
+                                    </div>
+                                </div>
+                                <div class="edu-point-item">
+                                    <span class="edu-point-bullet bullet-blue"><i class="fa-solid fa-percent"></i></span>
+                                    <div class="edu-point-text">
+                                        <strong>Tax Efficiency:</strong>
+                                        <span>Only the capital gains portion of withdrawals is subject to tax, making it superior to standard fixed deposits.</span>
+                                    </div>
+                                </div>
+                                <div class="edu-point-item">
+                                    <span class="edu-point-bullet bullet-blue"><i class="fa-solid fa-shield-halved"></i></span>
+                                    <div class="edu-point-text">
+                                        <strong>Inflation Shield:</strong>
+                                        <span>Factoring in annual inflation adjustments protects your future purchasing power from erosion.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lumpsum Info Card -->
+                        <div class="education-box border-gold" id="edu-lumpsum">
+                            <div class="edu-icon-header">
+                                <i class="fa-solid fa-coins text-gold"></i>
+                                <h3>Lumpsum Investment</h3>
+                            </div>
+                            <p class="edu-desc">Lumpsum is a one-time investment made into equity or debt instruments. It maximizes compounding exposure over long periods:</p>
+                            <div class="edu-points">
+                                <div class="edu-point-item">
+                                    <span class="edu-point-bullet bullet-gold"><i class="fa-solid fa-bolt"></i></span>
+                                    <div class="edu-point-text">
+                                        <strong>Compounding Exposure:</strong>
+                                        <span>Your entire capital begins compounding from Day 1, maximizing growth multipliers over long horizons.</span>
+                                    </div>
+                                </div>
+                                <div class="edu-point-item">
+                                    <span class="edu-point-bullet bullet-gold"><i class="fa-solid fa-calendar-check"></i></span>
+                                    <div class="edu-point-text">
+                                        <strong>Opportunistic Allocation:</strong>
+                                        <span>Perfect for deploying windfalls, bonuses, or cash reserves during market corrections.</span>
+                                    </div>
+                                </div>
+                                <div class="edu-point-item">
+                                    <span class="edu-point-bullet bullet-gold"><i class="fa-solid fa-hourglass-start"></i></span>
+                                    <div class="edu-point-text">
+                                        <strong>Patience Key:</strong>
+                                        <span>Long-term lumpsum investments are highly resilient to short-term volatility, yielding strong CAGR results.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-container">
+                <p>&copy; 2026 AlphaNifty Wealth Technologies. All investment calculations are projections and subject to market rates.</p>
+                <div class="footer-links">
+                    <a href="#">Security</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast-notification">
+        <i class="fa-solid fa-circle-check toast-icon"></i>
+        <span id="toast-message" class="toast-message">Action successful!</span>
+    </div>
+
+    <!-- Load JavaScript -->
+    <script>
+/**
+ * AlphaNifty Investment Calculators - Mathematics Engine
+ */
+
+window.Calculators = {
+    /**
+     * Calculates SIP with annual step-up.
+     * Compounds monthly. Step-up is applied annually (at the start of month 13, 25, 37, etc.).
+     * 
+     * @param {number} monthlyInvestment Starting monthly investment amount
+     * @param {number} expectedReturn Annual return rate in percent (e.g., 12)
+     * @param {number} years Investment period in years
+     * @param {number} stepUpPercent Annual step-up percentage (e.g., 10 for 10% increase every year)
+     * @param {number} stepUpFixed Annual step-up fixed amount (e.g., 1000 for ₹1000 increase every year)
+     * @returns {Object} Object containing summary metrics and year-by-year breakdown
+     */
+    calculateSIP(monthlyInvestment, expectedReturn, years, stepUpPercent = 0, stepUpFixed = 0) {
+        const monthlyRate = expectedReturn / 12 / 100;
+        const totalMonths = years * 12;
+        
+        let balance = 0;
+        let totalInvested = 0;
+        let currentMonthlyInvestment = monthlyInvestment;
+        
+        const yearlyBreakdown = [];
+        let yearlyInvestedThisYear = 0;
+        let yearlyInterestThisYear = 0;
+        
+        for (let month = 1; month <= totalMonths; month++) {
+            // Apply annual step-up at the start of each year (except the first year)
+            // Month 13 (Year 2), Month 25 (Year 3), etc.
+            if (month > 1 && (month - 1) % 12 === 0) {
+                if (stepUpPercent > 0) {
+                    currentMonthlyInvestment = currentMonthlyInvestment * (1 + stepUpPercent / 100);
+                } else if (stepUpFixed > 0) {
+                    currentMonthlyInvestment = currentMonthlyInvestment + stepUpFixed;
+                }
+            }
+            
+            const startingBalance = balance;
+            // Add monthly investment at start of the month
+            const investedThisMonth = currentMonthlyInvestment;
+            totalInvested += investedThisMonth;
+            yearlyInvestedThisYear += investedThisMonth;
+            
+            // Interest earned at the end of the month
+            const interestThisMonth = (startingBalance + investedThisMonth) * monthlyRate;
+            balance = startingBalance + investedThisMonth + interestThisMonth;
+            yearlyInterestThisYear += interestThisMonth;
+            
+            // Record breakdown at the end of each year
+            if (month % 12 === 0) {
+                const yearNum = month / 12;
+                yearlyBreakdown.push({
+                    year: yearNum,
+                    monthlyInvestment: Math.round(currentMonthlyInvestment),
+                    investedThisYear: Math.round(yearlyInvestedThisYear),
+                    cumulativeInvested: Math.round(totalInvested),
+                    interestEarnedThisYear: Math.round(yearlyInterestThisYear),
+                    cumulativeInterest: Math.round(balance - totalInvested),
+                    closingBalance: Math.round(balance)
+                });
+                // Reset yearly accumulator variables
+                yearlyInvestedThisYear = 0;
+                yearlyInterestThisYear = 0;
+            }
+        }
+        
+        // Push final fractional year row if totalMonths is not a multiple of 12
+        if (totalMonths % 12 !== 0) {
+            yearlyBreakdown.push({
+                year: parseFloat((totalMonths / 12).toFixed(2)),
+                monthlyInvestment: Math.round(currentMonthlyInvestment),
+                investedThisYear: Math.round(yearlyInvestedThisYear),
+                cumulativeInvested: Math.round(totalInvested),
+                interestEarnedThisYear: Math.round(yearlyInterestThisYear),
+                cumulativeInterest: Math.round(balance - totalInvested),
+                closingBalance: Math.round(balance)
+            });
+        }
+        
+        const totalValue = balance;
+        const wealthGained = totalValue - totalInvested;
+        
+        return {
+            summary: {
+                totalInvested: Math.round(totalInvested),
+                wealthGained: Math.max(0, Math.round(wealthGained)),
+                totalValue: Math.round(totalValue)
+            },
+            breakdown: yearlyBreakdown
+        };
+    },
+
+    /**
+     * Calculates SWP (Systematic Withdrawal Plan) with annual inflation.
+     * Compounds monthly. Withdrawal increases annually by the inflation rate.
+     * 
+     * @param {number} totalInvestment Initial lumpsum investment (principal)
+     * @param {number} monthlyWithdrawal Starting monthly withdrawal amount
+     * @param {number} expectedReturn Annual return rate in percent (e.g., 8)
+     * @param {number} inflationRate Annual inflation rate in percent (e.g., 6)
+     * @param {number} years Time period in years
+     * @returns {Object} Object containing summary metrics, year-by-year breakdown, and zero-balance info
+     */
+    calculateSWP(totalInvestment, monthlyWithdrawal, expectedReturn, inflationRate = 0, years) {
+        const monthlyRate = expectedReturn / 12 / 100;
+        const totalMonths = years * 12;
+        
+        let balance = totalInvestment;
+        let totalWithdrawn = 0;
+        let currentMonthlyWithdrawal = monthlyWithdrawal;
+        
+        const yearlyBreakdown = [];
+        let yearlyWithdrawnThisYear = 0;
+        let yearlyInterestThisYear = 0;
+        let ranOutInMonth = null;
+        let ranOutInYear = null;
+        
+        for (let month = 1; month <= totalMonths; month++) {
+            // Apply inflation step-up on the withdrawal at the start of each year (except Year 1)
+            if (month > 1 && (month - 1) % 12 === 0 && inflationRate > 0) {
+                currentMonthlyWithdrawal = currentMonthlyWithdrawal * (1 + inflationRate / 100);
+            }
+            
+            if (balance <= 0) {
+                if (ranOutInMonth === null) {
+                    ranOutInMonth = month;
+                    ranOutInYear = Math.ceil(month / 12);
+                }
+                balance = 0;
+                // Still add to breakdown if we are within the year
+                if (month % 12 === 0) {
+                    yearlyBreakdown.push({
+                        year: month / 12,
+                        monthlyWithdrawal: Math.round(currentMonthlyWithdrawal),
+                        withdrawnThisYear: Math.round(yearlyWithdrawnThisYear),
+                        cumulativeWithdrawn: Math.round(totalWithdrawn),
+                        interestEarnedThisYear: Math.round(yearlyInterestThisYear),
+                        closingBalance: 0
+                    });
+                    yearlyWithdrawnThisYear = 0;
+                    yearlyInterestThisYear = 0;
+                }
+                continue;
+            }
+            
+            // Calculate interest on the opening balance of this month (standard SWP model)
+            const interestThisMonth = balance * monthlyRate;
+            const availableBalance = balance + interestThisMonth;
+            
+            // Deduct withdrawal from the available balance (principal + interest)
+            // If available balance is less than withdrawal, withdraw whatever is left
+            const withdrawalThisMonth = Math.min(availableBalance, currentMonthlyWithdrawal);
+            totalWithdrawn += withdrawalThisMonth;
+            yearlyWithdrawnThisYear += withdrawalThisMonth;
+            yearlyInterestThisYear += interestThisMonth;
+            
+            balance = availableBalance - withdrawalThisMonth;
+            
+            if (balance <= 0 && ranOutInMonth === null) {
+                ranOutInMonth = month;
+                ranOutInYear = Math.ceil(month / 12);
+            }
+            
+            // Record breakdown at the end of each year
+            if (month % 12 === 0) {
+                yearlyBreakdown.push({
+                    year: month / 12,
+                    monthlyWithdrawal: Math.round(currentMonthlyWithdrawal),
+                    withdrawnThisYear: Math.round(yearlyWithdrawnThisYear),
+                    cumulativeWithdrawn: Math.round(totalWithdrawn),
+                    interestEarnedThisYear: Math.round(yearlyInterestThisYear),
+                    closingBalance: Math.round(balance)
+                });
+                // Reset yearly accumulator variables
+                yearlyWithdrawnThisYear = 0;
+                yearlyInterestThisYear = 0;
+            }
+        }
+        
+        // Push final fractional year row if totalMonths is not a multiple of 12
+        if (totalMonths % 12 !== 0) {
+            yearlyBreakdown.push({
+                year: parseFloat((totalMonths / 12).toFixed(2)),
+                monthlyWithdrawal: Math.round(currentMonthlyWithdrawal),
+                withdrawnThisYear: Math.round(yearlyWithdrawnThisYear),
+                cumulativeWithdrawn: Math.round(totalWithdrawn),
+                interestEarnedThisYear: Math.round(yearlyInterestThisYear),
+                closingBalance: Math.round(balance)
+            });
+        }
+        
+        const totalValue = balance;
+        
+        return {
+            summary: {
+                totalInvestment: Math.round(totalInvestment),
+                totalWithdrawn: Math.round(totalWithdrawn),
+                closingBalance: Math.round(totalValue),
+                ranOut: ranOutInMonth !== null,
+                ranOutYear: ranOutInYear,
+                ranOutMonth: ranOutInMonth
+            },
+            breakdown: yearlyBreakdown
+        };
+    },
+
+    /**
+     * Calculates Lumpsum Investment.
+     * Compounds annually (standard CAGR model).
+     * 
+     * @param {number} totalInvestment Initial investment amount
+     * @param {number} expectedReturn Annual return rate in percent (e.g., 12)
+     * @param {number} years Investment period in years
+     * @returns {Object} Object containing summary metrics and year-by-year breakdown
+     */
+    calculateLumpsum(totalInvestment, expectedReturn, years) {
+        const rate = expectedReturn / 100;
+        
+        let balance = totalInvestment;
+        const yearlyBreakdown = [];
+        let cumulativeInterest = 0;
+        
+        const wholeYears = Math.floor(years);
+        const fraction = years - wholeYears;
+        
+        for (let year = 1; year <= wholeYears; year++) {
+            const startingBalance = balance;
+            const interestEarned = startingBalance * rate;
+            balance = startingBalance + interestEarned;
+            cumulativeInterest += interestEarned;
+            
+            yearlyBreakdown.push({
+                year: year,
+                investedThisYear: year === 1 ? totalInvestment : 0,
+                cumulativeInvested: totalInvestment,
+                interestEarnedThisYear: Math.round(interestEarned),
+                cumulativeInterest: Math.round(cumulativeInterest),
+                closingBalance: Math.round(balance)
+            });
+        }
+        
+        if (fraction > 0) {
+            const startingBalance = balance;
+            const interestEarned = startingBalance * (Math.pow(1 + rate, fraction) - 1);
+            balance = startingBalance + interestEarned;
+            cumulativeInterest += interestEarned;
+            
+            yearlyBreakdown.push({
+                year: parseFloat(years.toFixed(2)),
+                investedThisYear: wholeYears === 0 ? totalInvestment : 0,
+                cumulativeInvested: totalInvestment,
+                interestEarnedThisYear: Math.round(interestEarned),
+                cumulativeInterest: Math.round(cumulativeInterest),
+                closingBalance: Math.round(balance)
+            });
+        }
+        
+        const totalValue = balance;
+        const wealthGained = totalValue - totalInvestment;
+        
+        return {
+            summary: {
+                totalInvested: Math.round(totalInvestment),
+                wealthGained: Math.round(wealthGained),
+                totalValue: Math.round(totalValue)
+            },
+            breakdown: yearlyBreakdown
+        };
+    }
+};
+
+</script>
+    <script>
+/**
+ * AlphaNifty Investment Calculators - UI Controller
+ */
+
+// Global state variables
+let currentMode = 'sip'; // 'sip', 'swp', or 'lumpsum'
+let stepUpType = 'percent'; // 'percent' or 'fixed'
+let currentGraphicsTab = 'chart'; // 'chart', 'donut', or '3d'
+let lineChart = null;
+let donutChart = null;
+
+// Initialize when DOM content is fully loaded
+document.addEventListener('DOMContentLoaded', () => {
+    initSyncing();
+    initCharts();
+    loadUrlParams();
+    updateHero(currentMode);
+    updateEducationalCard(currentMode);
+    calculate();
+});
+
+/**
+ * Connect range sliders with manual number inputs so they synchronize in real-time.
+ */
+function initSyncing() {
+    const mappings = [
+        // SIP
+        { slider: 'sip-monthly-slider', input: 'sip-monthly-value' },
+        { slider: 'sip-return-slider', input: 'sip-return-value' },
+        { slider: 'sip-years-slider', input: 'sip-years-value' },
+        { slider: 'sip-step-percent-slider', input: 'sip-step-percent-value' },
+        { slider: 'sip-step-fixed-slider', input: 'sip-step-fixed-value' },
+        // SWP
+        { slider: 'swp-total-slider', input: 'swp-total-value' },
+        { slider: 'swp-withdraw-slider', input: 'swp-withdraw-value' },
+        { slider: 'swp-return-slider', input: 'swp-return-value' },
+        { slider: 'swp-inflation-slider', input: 'swp-inflation-value' },
+        { slider: 'swp-years-slider', input: 'swp-years-value' },
+        // Lumpsum
+        { slider: 'lumpsum-total-slider', input: 'lumpsum-total-value' },
+        { slider: 'lumpsum-return-slider', input: 'lumpsum-return-value' },
+        { slider: 'lumpsum-years-slider', input: 'lumpsum-years-value' }
+    ];
+
+    mappings.forEach(map => {
+        const sliderEl = document.getElementById(map.slider);
+        const inputEl = document.getElementById(map.input);
+        
+        if (sliderEl && inputEl) {
+            // Slider drags -> update manual input box
+            sliderEl.addEventListener('input', () => {
+                inputEl.value = sliderEl.value;
+                calculate();
+            });
+
+            // Input box edits -> update slider position (clamped by min/max/step)
+            inputEl.addEventListener('input', () => {
+                let val = parseFloat(inputEl.value);
+                if (isNaN(val)) return;
+                
+                const min = parseFloat(sliderEl.min);
+                const max = parseFloat(sliderEl.max);
+                
+                // Keep slider updated but don't strictly clamp while typing to prevent frustration
+                if (val >= min && val <= max) {
+                    sliderEl.value = val;
+                }
+                calculate();
+            });
+
+            // Input box loses focus -> apply strict clamp and formatting
+            inputEl.addEventListener('blur', () => {
+                let val = parseFloat(inputEl.value);
+                const min = parseFloat(sliderEl.min);
+                const max = parseFloat(sliderEl.max);
+
+                if (isNaN(val) || val < min) val = min;
+                if (val > max) val = max;
+
+
+                inputEl.value = val;
+                sliderEl.value = val;
+                calculate();
+            });
+        }
+    });
+
+    // Handle Step-Up Toggle checkbox
+    const stepUpToggle = document.getElementById('sip-stepup-toggle');
+    if (stepUpToggle) {
+        stepUpToggle.addEventListener('change', () => {
+            const controls = document.getElementById('sip-stepup-controls');
+            if (stepUpToggle.checked) {
+                controls.classList.add('active');
+            } else {
+                controls.classList.remove('active');
+            }
+            calculate();
+        });
+    }
+}
+
+/**
+ * Switches the primary calculator tab (SIP, SWP, Lumpsum)
+ * @param {string} mode 'sip', 'swp', or 'lumpsum'
+ */
+function switchTab(mode) {
+    currentMode = mode;
+    
+    // Update Tab Buttons UI
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(`tab-${mode}`).classList.add('active');
+
+    // Update Input Containers UI
+    document.querySelectorAll('.inputs-group').forEach(group => group.classList.remove('active'));
+    document.getElementById(`${mode}-inputs`).classList.add('active');
+
+    // Update Hero text dynamically
+    updateHero(mode);
+
+    // Update Educational Card dynamically
+    updateEducationalCard(mode);
+
+    // Recalculate and update charts
+    calculate();
+}
+
+/**
+ * Updates the hero title and subtitle dynamically based on the active calculator mode.
+ * @param {string} mode 'sip', 'swp', or 'lumpsum'
+ */
+function updateHero(mode) {
+    const heroTitle = document.getElementById('hero-title');
+    const heroSubtitle = document.getElementById('hero-subtitle');
+    if (!heroTitle || !heroSubtitle) return;
+
+    if (mode === 'sip') {
+        heroTitle.innerHTML = `Systematic Investment Plan <span class="text-green">SIP Calculator</span>`;
+        heroSubtitle.innerText = `Plan your regular monthly investments, leverage the compounding power of annual step-ups, and visualize your future wealth growth in real-time.`;
+    } else if (mode === 'swp') {
+        heroTitle.innerHTML = `Systematic Withdrawal Plan <span class="text-green">SWP Calculator</span>`;
+        heroSubtitle.innerText = `Plan your regular income stream. Estimate how long your investments will last and watch your wealth compound in real-time with high-level 3D infographics.`;
+    } else if (mode === 'lumpsum') {
+        heroTitle.innerHTML = `Lumpsum Investment <span class="text-green">Lumpsum Calculator</span>`;
+        heroSubtitle.innerText = `Calculate the compound interest on your one-time investment. Estimate long-term wealth growth and compounding velocity in real-time.`;
+    }
+}
+
+/**
+ * Switches the sub-input options for SIP Step Up type (Percentage vs Fixed)
+ * @param {string} type 'percent' or 'fixed'
+ */
+function toggleStepUpType(type) {
+    stepUpType = type;
+
+    // Toggle button active styling
+    document.getElementById('step-type-percent').classList.toggle('active', type === 'percent');
+    document.getElementById('step-type-fixed').classList.toggle('active', type === 'fixed');
+
+    // Show/Hide sliders
+    document.getElementById('step-percent-wrapper').classList.toggle('hidden', type !== 'percent');
+    document.getElementById('step-fixed-wrapper').classList.toggle('hidden', type !== 'fixed');
+
+    calculate();
+}
+
+/**
+ * Switches the graphics view tab (Growth Line, Donut Distribution, 3D Compounding)
+ * @param {string} tab 'chart', 'donut', or '3d'
+ */
+function switchGraphicsTab(tab) {
+    currentGraphicsTab = tab;
+
+    // Toggle button active styling
+    document.querySelectorAll('.graphics-tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(`gt-${tab}`).classList.add('active');
+
+    // Toggle viewport active styling
+    document.querySelectorAll('.graphics-viewport').forEach(vp => vp.classList.remove('active'));
+    document.getElementById(`viewport-${tab}`).classList.add('active');
+}
+
+/**
+ * Initialize empty Chart.js configurations
+ */
+function initCharts() {
+    // 1. Line/Area Compounding Chart
+    const ctxLine = document.getElementById('growthLineChart').getContext('2d');
+    lineChart = new Chart(ctxLine, {
+        type: 'line',
+        data: {
+            labels: [],
+            datasets: []
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: {
+                mode: 'index',
+                intersect: false,
+            },
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: {
+                        font: { family: 'Outfit', weight: '600', size: 12 },
+                        color: '#475569'
+                    }
+                },
+                tooltip: {
+                    padding: 12,
+                    bodyFont: { family: 'Inter', size: 13 },
+                    titleFont: { family: 'Outfit', weight: '700', size: 14 },
+                    callbacks: {
+                        label: function(context) {
+                            let label = context.dataset.label || '';
+                            if (label) label += ': ';
+                            if (context.parsed.y !== null) {
+                                label += formatCurrency(context.parsed.y);
+                            }
+                            return label;
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: { display: false },
+                    ticks: {
+                        font: { family: 'Outfit', weight: '600' },
+                        color: '#64748B'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Years',
+                        font: { family: 'Outfit', weight: '700', size: 12 },
+                        color: '#475569'
+                    }
+                },
+                y: {
+                    grid: { color: '#E2E8F0', borderDash: [5, 5] },
+                    ticks: {
+                        font: { family: 'Inter' },
+                        color: '#64748B',
+                        callback: function(value) {
+                            return formatCurrencyShort(value);
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    // 2. Doughnut Distribution Chart
+    const ctxDonut = document.getElementById('distributionDonutChart').getContext('2d');
+    donutChart = new Chart(ctxDonut, {
+        type: 'doughnut',
+        data: {
+            labels: [],
+            datasets: []
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '65%',
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        font: { family: 'Outfit', weight: '600', size: 12 },
+                        color: '#475569',
+                        padding: 15
+                    }
+                },
+                tooltip: {
+                    padding: 10,
+                    bodyFont: { family: 'Inter', size: 13 },
+                    callbacks: {
+                        label: function(context) {
+                            let label = context.label || '';
+                            if (label) label += ': ';
+                            if (context.parsed !== null) {
+                                label += formatCurrency(context.parsed);
+                            }
+                            return label;
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+/**
+ * Main calculation logic router. Fetches values from UI, triggers calculations,
+ * and updates summary cards, charts, 3D pillars, and tables.
+ */
+function calculate() {
+    let result = null;
+    
+    if (currentMode === 'sip') {
+        const amt = getInputValue('sip-monthly-value', 'sip-monthly-slider');
+        const rate = getInputValue('sip-return-value', 'sip-return-slider');
+        const yrs = getInputValue('sip-years-value', 'sip-years-slider');
+        const hasStepUp = document.getElementById('sip-stepup-toggle').checked;
+        
+        let stepPct = 0;
+        let stepAmt = 0;
+        if (hasStepUp) {
+            if (stepUpType === 'percent') {
+                stepPct = getInputValue('sip-step-percent-value', 'sip-step-percent-slider');
+            } else {
+                stepAmt = getInputValue('sip-step-fixed-value', 'sip-step-fixed-slider');
+            }
+        }
+
+        result = window.Calculators.calculateSIP(amt, rate, yrs, stepPct, stepAmt);
+        updateSIPUI(result, yrs);
+
+    } else if (currentMode === 'swp') {
+        const totalInv = getInputValue('swp-total-value', 'swp-total-slider');
+        const withdraw = getInputValue('swp-withdraw-value', 'swp-withdraw-slider');
+        const rate = getInputValue('swp-return-value', 'swp-return-slider');
+        const inf = getInputValue('swp-inflation-value', 'swp-inflation-slider');
+        const yrs = getInputValue('swp-years-value', 'swp-years-slider');
+
+        result = window.Calculators.calculateSWP(totalInv, withdraw, rate, inf, yrs);
+        updateSWPUI(result, yrs);
+
+    } else if (currentMode === 'lumpsum') {
+        const totalInv = getInputValue('lumpsum-total-value', 'lumpsum-total-slider');
+        const rate = getInputValue('lumpsum-return-value', 'lumpsum-return-slider');
+        const yrs = getInputValue('lumpsum-years-value', 'lumpsum-years-slider');
+
+        result = window.Calculators.calculateLumpsum(totalInv, rate, yrs);
+        updateLumpsumUI(result, yrs);
+    }
+
+    // Cache calculation values globally on window object for exports
+    window.currentCalculatedResult = result;
+}
+
+/**
+ * Update SIP metrics, table, charts, and 3D shapes
+ */
+function updateSIPUI(result, years) {
+    const summary = result.summary;
+    
+    // 1. Text Summary Metrics
+    document.getElementById('lbl-metric-1').innerText = 'Total Invested';
+    document.getElementById('val-metric-1').innerText = formatCurrency(summary.totalInvested);
+
+    document.getElementById('lbl-metric-2').innerText = 'Est. Returns';
+    document.getElementById('val-metric-2').innerText = formatCurrency(summary.wealthGained);
+
+    document.getElementById('lbl-metric-3').innerText = 'Total Wealth';
+    document.getElementById('val-metric-3').innerText = formatCurrency(summary.totalValue);
+    
+    const multiplier = (summary.totalValue / (summary.totalInvested || 1)).toFixed(2);
+    document.getElementById('lbl-metric-4').innerText = 'Growth Multiplier';
+    document.getElementById('val-metric-4').innerText = `${multiplier}x Growth`;
+    
+    const rate = parseFloat(document.getElementById('sip-return-slider').value);
+    const hasStepUp = document.getElementById('sip-stepup-toggle').checked;
+    
+    if (rate > 15) {
+        showAlert('caution', 'Optimistic Return assumption:', 'Assumptions above 15% p.a. are optimistic for long-term investments. Historical mutual funds average returns tend to be 12-15%.', 'fa-circle-exclamation');
+    } else if (rate < 8) {
+        showAlert('info', 'Low Return assumption:', 'Expected returns under 8% are close to average inflation. Consider equity funds to build real wealth over time.', 'fa-circle-info');
+    } else if (!hasStepUp) {
+        showAlert('info', 'Compounding Tip:', 'You have not enabled Step-Up. Enabling a 10% annual Step-Up can increase your final wealth by up to 50% without altering your current budget!', 'fa-wand-magic-sparkles');
+    } else {
+        showAlert('success', 'Safe Plan:', 'Your regular SIP investment is active and optimized. The annual step-up will protect your purchasing power from inflation.', 'fa-shield-halved');
+    }
+
+    // 2. Year-on-Year Line Chart
+    const yearsArr = result.breakdown.map(b => `Year ${b.year}`);
+    const investedArr = result.breakdown.map(b => b.cumulativeInvested);
+    const valueArr = result.breakdown.map(b => b.closingBalance);
+
+    updateGrowthLineChart(yearsArr, [
+        {
+            label: 'Total Value',
+            data: valueArr,
+            borderColor: '#10B981',
+            backgroundColor: createChartGradient('#10B981', 0.15),
+            fill: true,
+            tension: 0.4
+        },
+        {
+            label: 'Invested Capital',
+            data: investedArr,
+            borderColor: '#2563EB',
+            backgroundColor: createChartGradient('#2563EB', 0.05),
+            fill: true,
+            tension: 0.4
+        }
+    ]);
+
+    // 3. Distribution Donut Chart
+    updateDonutChart(
+        ['Invested Capital', 'Estimated Wealth'],
+        [summary.totalInvested, summary.wealthGained],
+        ['#2563EB', '#10B981']
+    );
+
+    // 4. Compounding Speed 3D Info Graphic
+    const speedNode = document.getElementById('txt-compounding-speed');
+    if (speedNode) {
+        speedNode.innerText = `${multiplier}x Growth`;
+        speedNode.className = 'speed-badge font-outfit';
+    }
+
+    // Update 3D SVG Cylinders
+    updateCylinderVisualizer(
+        summary.totalInvested,
+        summary.wealthGained,
+        summary.totalValue,
+        'INVESTED',
+        'RETURNS',
+        'TOTAL WEALTH'
+    );
+
+    // 5. Projections Table
+    updateTableHeaders(['Year', 'Monthly Investment', 'Invested (Annual)', 'Total Invested', 'Interest Earned', 'Closing Balance']);
+    const tableBody = document.getElementById('table-body');
+    tableBody.innerHTML = '';
+    
+    result.breakdown.forEach(b => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>Year ${b.year}</td>
+            <td>${formatCurrency(b.monthlyInvestment)}</td>
+            <td>${formatCurrency(b.investedThisYear)}</td>
+            <td>${formatCurrency(b.cumulativeInvested)}</td>
+            <td>${formatCurrency(b.interestEarnedThisYear)}</td>
+            <td>${formatCurrency(b.closingBalance)}</td>
+        `;
+        tableBody.appendChild(row);
+    });
+}
+
+/**
+ * Update SWP metrics, table, charts, and 3D shapes
+ */
+function updateSWPUI(result, years) {
+    const summary = result.summary;
+
+    // 1. Text Summary Metrics
+    document.getElementById('lbl-metric-1').innerText = 'Total Invested';
+    document.getElementById('val-metric-1').innerText = formatCurrency(summary.totalInvestment);
+
+    document.getElementById('lbl-metric-2').innerText = 'Total Withdrawn';
+    document.getElementById('val-metric-2').innerText = formatCurrency(summary.totalWithdrawn);
+
+    document.getElementById('lbl-metric-3').innerText = 'Remaining Wealth';
+    document.getElementById('val-metric-3').innerText = formatCurrency(summary.closingBalance);
+
+    const returnsEarned = Math.max(0, summary.closingBalance + summary.totalWithdrawn - summary.totalInvestment);
+    document.getElementById('lbl-metric-4').innerText = 'Returns Earned';
+    document.getElementById('val-metric-4').innerText = formatCurrency(returnsEarned);
+
+    if (summary.ranOut) {
+        const rY = summary.ranOutYear;
+        const rM = summary.ranOutMonth % 12 === 0 ? 12 : summary.ranOutMonth % 12;
+        showAlert('warning', 'Caution:', `Your withdrawal rate is unsustainable. Your capital will run out in Year ${rY}, Month ${rM}. Consider reducing monthly withdrawal or increasing initial capital.`, 'fa-circle-exclamation');
+    } else if (summary.closingBalance < summary.totalInvestment) {
+        showAlert('caution', 'Capital Declining:', 'Your capital is decreasing over time. While it lasts the selected period, it may deplete soon after.', 'fa-triangle-exclamation');
+    } else {
+        showAlert('success', 'Safe Plan:', 'Your withdrawal rate is highly sustainable. Your remaining capital is growing robustly.', 'fa-shield-halved');
+    }
+
+    // 2. Year-on-Year Line Chart
+    const yearsArr = result.breakdown.map(b => `Year ${b.year}`);
+    const balanceArr = result.breakdown.map(b => b.closingBalance);
+    const withdrawnArr = result.breakdown.map(b => b.cumulativeWithdrawn);
+
+    updateGrowthLineChart(yearsArr, [
+        {
+            label: 'Remaining Balance',
+            data: balanceArr,
+            borderColor: summary.ranOut ? '#EF4444' : '#10B981',
+            backgroundColor: createChartGradient(summary.ranOut ? '#EF4444' : '#10B981', 0.12),
+            fill: true,
+            tension: 0.4
+        },
+        {
+            label: 'Total Withdrawn',
+            data: withdrawnArr,
+            borderColor: '#F5A623',
+            backgroundColor: createChartGradient('#F5A623', 0.05),
+            fill: true,
+            tension: 0.4
+        }
+    ]);
+
+    // 3. Distribution Donut Chart
+    updateDonutChart(
+        ['Remaining Balance', 'Total Withdrawn'],
+        [summary.closingBalance, summary.totalWithdrawn],
+        [summary.ranOut ? '#EF4444' : '#10B981', '#F5A623']
+    );
+
+    // 4. Compounding Speed 3D Info Graphic
+    const multiWithdrawn = (summary.totalWithdrawn / (summary.totalInvestment || 1)).toFixed(2);
+    const speedNode = document.getElementById('txt-compounding-speed');
+    if (speedNode) {
+        speedNode.innerText = `${multiWithdrawn}x Withdrawn`;
+        speedNode.className = 'speed-badge font-outfit swp-badge';
+    }
+
+    // Update 3D SVG Cylinders
+    updateCylinderVisualizer(
+        summary.totalInvestment,
+        summary.totalWithdrawn,
+        summary.closingBalance,
+        'INVESTED',
+        'WITHDRAWN',
+        'WEALTH'
+    );
+
+    // 5. Projections Table
+    updateTableHeaders(['Year', 'Monthly Withdrawal', 'Withdrawn (Annual)', 'Total Withdrawn', 'Interest Earned', 'Closing Balance']);
+    const tableBody = document.getElementById('table-body');
+    tableBody.innerHTML = '';
+
+    result.breakdown.forEach(b => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>Year ${b.year}</td>
+            <td>${formatCurrency(b.monthlyWithdrawal)}</td>
+            <td>${formatCurrency(b.withdrawnThisYear)}</td>
+            <td>${formatCurrency(b.cumulativeWithdrawn)}</td>
+            <td>${formatCurrency(b.interestEarnedThisYear)}</td>
+            <td class="${b.closingBalance === 0 ? 'text-red font-semibold' : ''}">${formatCurrency(b.closingBalance)}</td>
+        `;
+        tableBody.appendChild(row);
+    });
+}
+
+/**
+ * Update Lumpsum metrics, table, charts, and 3D shapes
+ */
+function updateLumpsumUI(result, years) {
+    const summary = result.summary;
+
+    // 1. Text Summary Metrics
+    document.getElementById('lbl-metric-1').innerText = 'Total Invested';
+    document.getElementById('val-metric-1').innerText = formatCurrency(summary.totalInvested);
+
+    document.getElementById('lbl-metric-2').innerText = 'Est. Returns';
+    document.getElementById('val-metric-2').innerText = formatCurrency(summary.wealthGained);
+
+    document.getElementById('lbl-metric-3').innerText = 'Total Wealth';
+    document.getElementById('val-metric-3').innerText = formatCurrency(summary.totalValue);
+
+    const multiplier = (summary.totalValue / (summary.totalInvested || 1)).toFixed(2);
+    document.getElementById('lbl-metric-4').innerText = 'Growth Multiplier';
+    document.getElementById('val-metric-4').innerText = `${multiplier}x Growth`;
+
+    const lumpsumRate = parseFloat(document.getElementById('lumpsum-return-slider').value);
+    if (lumpsumRate > 15) {
+        showAlert('caution', 'High Return assumption:', 'Assumptions above 15% p.a. are highly optimistic for long-term lumpsum investments. Realistic CAGR is typically 12-15%.', 'fa-circle-exclamation');
+    } else if (lumpsumRate < 8) {
+        showAlert('info', 'Inflation impact:', 'Returns under 8% are near historical average inflation rates. Consider higher yield assets to achieve significant real compounding.', 'fa-circle-info');
+    } else {
+        showAlert('success', 'Compounding Active:', 'Your one-time investment is compounding steadily. Time in the market is the key to building large corpuses.', 'fa-shield-halved');
+    }
+
+    // 2. Year-on-Year Line Chart
+    const yearsArr = result.breakdown.map(b => `Year ${b.year}`);
+    const investedArr = result.breakdown.map(b => b.cumulativeInvested);
+    const valueArr = result.breakdown.map(b => b.closingBalance);
+
+    updateGrowthLineChart(yearsArr, [
+        {
+            label: 'Total Value',
+            data: valueArr,
+            borderColor: '#10B981',
+            backgroundColor: createChartGradient('#10B981', 0.15),
+            fill: true,
+            tension: 0.4
+        },
+        {
+            label: 'Invested Capital',
+            data: investedArr,
+            borderColor: '#2563EB',
+            backgroundColor: createChartGradient('#2563EB', 0.05),
+            fill: true,
+            tension: 0.4
+        }
+    ]);
+
+    // 3. Distribution Donut Chart
+    updateDonutChart(
+        ['Invested Capital', 'Estimated Wealth'],
+        [summary.totalInvested, summary.wealthGained],
+        ['#2563EB', '#10B981']
+    );
+
+    // 4. Compounding Speed 3D Info Graphic
+    const speedNode = document.getElementById('txt-compounding-speed');
+    if (speedNode) {
+        speedNode.innerText = `${multiplier}x Growth`;
+        speedNode.className = 'speed-badge font-outfit';
+    }
+
+    // Update 3D SVG Cylinders
+    updateCylinderVisualizer(
+        summary.totalInvested,
+        summary.wealthGained,
+        summary.totalValue,
+        'INVESTED',
+        'RETURNS',
+        'TOTAL WEALTH'
+    );
+
+    // 5. Projections Table
+    updateTableHeaders(['Year', 'Invested (Annual)', 'Total Invested', 'Interest Earned', 'Cumulative Interest', 'Closing Balance']);
+    const tableBody = document.getElementById('table-body');
+    tableBody.innerHTML = '';
+
+    result.breakdown.forEach(b => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>Year ${b.year}</td>
+            <td>${formatCurrency(b.investedThisYear)}</td>
+            <td>${formatCurrency(b.cumulativeInvested)}</td>
+            <td>${formatCurrency(b.interestEarnedThisYear)}</td>
+            <td>${formatCurrency(b.cumulativeInterest)}</td>
+            <td>${formatCurrency(b.closingBalance)}</td>
+        `;
+        tableBody.appendChild(row);
+    });
+}
+
+/**
+ * Utility: Set table columns headers
+ */
+function updateTableHeaders(headers) {
+    const headRow = document.getElementById('table-head-row');
+    headRow.innerHTML = '';
+    headers.forEach(h => {
+        const th = document.createElement('th');
+        th.innerText = h;
+        headRow.appendChild(th);
+    });
+}
+
+/**
+ * Utility: Redraw Chart.js Growth Line Chart
+ */
+function updateGrowthLineChart(labels, datasets) {
+    lineChart.data.labels = labels;
+    lineChart.data.datasets = datasets;
+    lineChart.update();
+}
+
+/**
+ * Utility: Redraw Chart.js Donut Chart
+ */
+function updateDonutChart(labels, data, colors) {
+    donutChart.data.labels = labels;
+    donutChart.data.datasets = [{
+        data: data,
+        backgroundColor: colors,
+        borderColor: '#FFFFFF',
+        borderWidth: 2
+    }];
+    donutChart.update();
+}
+
+/**
+ * Utility: Dynamically redraw 3D isometric SVG blocks based on height
+ */
+/**
+ * Utility: Dynamically redraw 3D SVG cylinders based on height and values
+ */
+function updateCylinderVisualizer(val1, val2, val3, label1, label2, label3) {
+    const maxVal = Math.max(val1, val2, val3, 1);
+    const MAX_HEIGHT = 160; // Max height for cylinders inside 285px viewport
+    const MIN_HEIGHT = 15;  // Minimum height so they look like a small 3D disc even at low values
+
+    const h1 = val1 === 0 ? 0 : Math.max(MIN_HEIGHT, (val1 / maxVal) * MAX_HEIGHT);
+    const h2 = val2 === 0 ? 0 : Math.max(MIN_HEIGHT, (val2 / maxVal) * MAX_HEIGHT);
+    const h3 = val3 === 0 ? 0 : Math.max(MIN_HEIGHT, (val3 / maxVal) * MAX_HEIGHT);
+
+    updateSingleCylinder(1, h1, val1, label1);
+    updateSingleCylinder(2, h2, val2, label2);
+    updateSingleCylinder(3, h3, val3, label3);
+}
+
+/**
+ * Helper: Morph individual SVG cylinder path, top ellipse, text and badge rect
+ */
+function updateSingleCylinder(index, H, value, labelText) {
+    const cx = index === 1 ? 120 : (index === 2 ? 250 : 380);
+    const y_base = 230;
+    const y_top = y_base - H;
+
+    const sidePath = document.getElementById(`cyl-${index}-side`);
+    const topEllipse = document.getElementById(`cyl-${index}-top`);
+    const badgeText = document.querySelector(`#cyl-${index}-badge text`);
+    const badgeRect = document.querySelector(`#cyl-${index}-badge rect`);
+    const labelTextNode = document.getElementById(`lbl-pillar-${index}`);
+
+    // Update label text
+    if (labelTextNode) {
+        labelTextNode.textContent = labelText;
+    }
+
+    // If height is 0, hide or flatten cylinder parts
+    if (H === 0) {
+        if (sidePath) sidePath.setAttribute('d', '');
+        if (topEllipse) {
+            topEllipse.setAttribute('cy', y_base.toString());
+            topEllipse.setAttribute('opacity', '0.2');
+        }
+        if (badgeRect) badgeRect.setAttribute('y', (y_base - 34).toString());
+        if (badgeText) {
+            badgeText.textContent = formatCurrencyShort(value);
+            badgeText.setAttribute('y', (y_base - 19).toString());
+        }
+    } else {
+        // Draw cylinder side path
+        if (sidePath) {
+            const d = `M ${cx - 30},${y_base} A 30,12 0 0,0 ${cx + 30},${y_base} L ${cx + 30},${y_top} A 30,12 0 0,1 ${cx - 30},${y_top} Z`;
+            sidePath.setAttribute('d', d);
+        }
+        // Move top ellipse to new height
+        if (topEllipse) {
+            topEllipse.setAttribute('cy', y_top.toString());
+            topEllipse.setAttribute('opacity', '1.0');
+        }
+        // Move floating badge rect & text above top ellipse
+        if (badgeRect) {
+            badgeRect.setAttribute('y', (y_top - 34).toString());
+        }
+        if (badgeText) {
+            badgeText.textContent = formatCurrencyShort(value);
+            badgeText.setAttribute('y', (y_top - 19).toString());
+        }
+    }
+}
+
+/**
+ * Utility: Create gradient background for Chart.js
+ */
+function createChartGradient(color, opacity) {
+    const ctx = document.getElementById('growthLineChart').getContext('2d');
+    const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+    gradient.addColorStop(0, hexToRgba(color, opacity));
+    gradient.addColorStop(1, hexToRgba(color, 0));
+    return gradient;
+}
+
+/**
+ * Helper: Convert HEX color to RGBA string
+ */
+function hexToRgba(hex, alpha) {
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+/**
+ * Format helper for Currency values (Indian numbering system standard, ₹)
+ */
+function formatCurrency(val) {
+    const rounded = Math.round(val);
+    // standard Indian currency format (e.g. 10,00,000)
+    return '₹' + rounded.toLocaleString('en-IN');
+}
+
+/**
+ * Format helper for Axis Ticks (e.g., 1.5L, 2Cr)
+ */
+function formatCurrencyShort(val) {
+    if (val >= 10000000) {
+        return '₹' + (val / 10000000).toFixed(2) + ' Cr';
+    } else if (val >= 100000) {
+        return '₹' + (val / 100000).toFixed(2) + ' L';
+    } else if (val >= 1000) {
+        return '₹' + (val / 1000).toFixed(1) + ' K';
+    }
+    return '₹' + val;
+}
+
+/**
+ * Safely fetches the numerical value from the manual input box, falling back to the slider value if NaN
+ */
+function getInputValue(inputId, sliderId) {
+    const inputEl = document.getElementById(inputId);
+    const sliderEl = document.getElementById(sliderId);
+    if (!inputEl || !sliderEl) return 0;
+    
+    // Remove formatting characters (like commas, spaces, currency symbols)
+    const sanitizedText = inputEl.value.toString().replace(/[^0-9.\-]/g, '');
+    let val = parseFloat(sanitizedText);
+    
+    if (isNaN(val)) {
+        val = parseFloat(sliderEl.value);
+    }
+    return val;
+}
+
+/**
+ * Reset all calculator parameters in the active tab to defaults
+ */
+function resetInputs() {
+    if (currentMode === 'sip') {
+        document.getElementById('sip-monthly-slider').value = 25000;
+        document.getElementById('sip-monthly-value').value = 25000;
+        document.getElementById('sip-return-slider').value = 12;
+        document.getElementById('sip-return-value').value = 12;
+        document.getElementById('sip-years-slider').value = 15;
+        document.getElementById('sip-years-value').value = 15;
+        document.getElementById('sip-stepup-toggle').checked = true;
+        document.getElementById('sip-stepup-controls').classList.add('active');
+        document.getElementById('sip-step-percent-slider').value = 10;
+        document.getElementById('sip-step-percent-value').value = 10;
+        document.getElementById('sip-step-fixed-slider').value = 2000;
+        document.getElementById('sip-step-fixed-value').value = 2000;
+        stepUpType = 'percent';
+        document.getElementById('step-type-percent').classList.add('active');
+        document.getElementById('step-type-fixed').classList.remove('active');
+        document.getElementById('step-percent-wrapper').classList.remove('hidden');
+        document.getElementById('step-fixed-wrapper').classList.add('hidden');
+    } else if (currentMode === 'swp') {
+        document.getElementById('swp-total-slider').value = 5000000;
+        document.getElementById('swp-total-value').value = 5000000;
+        document.getElementById('swp-withdraw-slider').value = 30000;
+        document.getElementById('swp-withdraw-value').value = 30000;
+        document.getElementById('swp-return-slider').value = 8;
+        document.getElementById('swp-return-value').value = 8;
+        document.getElementById('swp-inflation-slider').value = 6;
+        document.getElementById('swp-inflation-value').value = 6;
+        document.getElementById('swp-years-slider').value = 20;
+        document.getElementById('swp-years-value').value = 20;
+    } else if (currentMode === 'lumpsum') {
+        document.getElementById('lumpsum-total-slider').value = 500000;
+        document.getElementById('lumpsum-total-value').value = 500000;
+        document.getElementById('lumpsum-return-slider').value = 12;
+        document.getElementById('lumpsum-return-value').value = 12;
+        document.getElementById('lumpsum-years-slider').value = 15;
+        document.getElementById('lumpsum-years-value').value = 15;
+    }
+    
+    calculate();
+    showToast('Calculations reset to defaults.');
+}
+
+/**
+ * Shareable Link Generation: Encodes current state variables in URL hashes/params
+ */
+function shareCalculation() {
+    const params = new URLSearchParams();
+    params.set('mode', currentMode);
+
+    if (currentMode === 'sip') {
+        params.set('amt', getInputValue('sip-monthly-value', 'sip-monthly-slider'));
+        params.set('rate', getInputValue('sip-return-value', 'sip-return-slider'));
+        params.set('yrs', getInputValue('sip-years-value', 'sip-years-slider'));
+        const hasStepUp = document.getElementById('sip-stepup-toggle').checked;
+        params.set('stepup', hasStepUp ? '1' : '0');
+        if (hasStepUp) {
+            params.set('steptype', stepUpType);
+            if (stepUpType === 'percent') {
+                params.set('stepval', getInputValue('sip-step-percent-value', 'sip-step-percent-slider'));
+            } else {
+                params.set('stepval', getInputValue('sip-step-fixed-value', 'sip-step-fixed-slider'));
+            }
+        }
+    } else if (currentMode === 'swp') {
+        params.set('total', getInputValue('swp-total-value', 'swp-total-slider'));
+        params.set('withdraw', getInputValue('swp-withdraw-value', 'swp-withdraw-slider'));
+        params.set('rate', getInputValue('swp-return-value', 'swp-return-slider'));
+        params.set('inf', getInputValue('swp-inflation-value', 'swp-inflation-slider'));
+        params.set('yrs', getInputValue('swp-years-value', 'swp-years-slider'));
+    } else if (currentMode === 'lumpsum') {
+        params.set('total', getInputValue('lumpsum-total-value', 'lumpsum-total-slider'));
+        params.set('rate', getInputValue('lumpsum-return-value', 'lumpsum-return-slider'));
+        params.set('yrs', getInputValue('lumpsum-years-value', 'lumpsum-years-slider'));
+    }
+
+    const shareUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+    
+    navigator.clipboard.writeText(shareUrl).then(() => {
+        showToast('Shareable configuration link copied to clipboard!');
+    }).catch(err => {
+        console.error('Could not copy link: ', err);
+        showToast('Link created: ' + shareUrl);
+    });
+}
+
+/**
+ * Load parameter configurations from URL if present
+ */
+function loadUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    if (!params.has('mode')) return;
+
+    const mode = params.get('mode');
+    if (mode === 'sip') {
+        switchTab('sip');
+        if (params.has('amt')) {
+            const amt = params.get('amt');
+            document.getElementById('sip-monthly-slider').value = amt;
+            document.getElementById('sip-monthly-value').value = amt;
+        }
+        if (params.has('rate')) {
+            const rate = params.get('rate');
+            document.getElementById('sip-return-slider').value = rate;
+            document.getElementById('sip-return-value').value = rate;
+        }
+        if (params.has('yrs')) {
+            const yrs = params.get('yrs');
+            document.getElementById('sip-years-slider').value = yrs;
+            document.getElementById('sip-years-value').value = yrs;
+        }
+        if (params.has('stepup')) {
+            const hasStepUp = params.get('stepup') === '1';
+            document.getElementById('sip-stepup-toggle').checked = hasStepUp;
+            document.getElementById('sip-stepup-controls').classList.toggle('active', hasStepUp);
+            
+            if (hasStepUp && params.has('steptype') && params.has('stepval')) {
+                const sType = params.get('steptype');
+                const sVal = params.get('stepval');
+                toggleStepUpType(sType);
+                if (sType === 'percent') {
+                    document.getElementById('sip-step-percent-slider').value = sVal;
+                    document.getElementById('sip-step-percent-value').value = sVal;
+                } else {
+                    document.getElementById('sip-step-fixed-slider').value = sVal;
+                    document.getElementById('sip-step-fixed-value').value = sVal;
+                }
+            }
+        }
+    } else if (mode === 'swp') {
+        switchTab('swp');
+        if (params.has('total')) {
+            const total = params.get('total');
+            document.getElementById('swp-total-slider').value = total;
+            document.getElementById('swp-total-value').value = total;
+        }
+        if (params.has('withdraw')) {
+            const w = params.get('withdraw');
+            document.getElementById('swp-withdraw-slider').value = w;
+            document.getElementById('swp-withdraw-value').value = w;
+        }
+        if (params.has('rate')) {
+            const rate = params.get('rate');
+            document.getElementById('swp-return-slider').value = rate;
+            document.getElementById('swp-return-value').value = rate;
+        }
+        if (params.has('inf')) {
+            const inf = params.get('inf');
+            document.getElementById('swp-inflation-slider').value = inf;
+            document.getElementById('swp-inflation-value').value = inf;
+        }
+        if (params.has('yrs')) {
+            const yrs = params.get('yrs');
+            document.getElementById('swp-years-slider').value = yrs;
+            document.getElementById('swp-years-value').value = yrs;
+        }
+    } else if (mode === 'lumpsum') {
+        switchTab('lumpsum');
+        if (params.has('total')) {
+            const total = params.get('total');
+            document.getElementById('lumpsum-total-slider').value = total;
+            document.getElementById('lumpsum-total-value').value = total;
+        }
+        if (params.has('rate')) {
+            const rate = params.get('rate');
+            document.getElementById('lumpsum-return-slider').value = rate;
+            document.getElementById('lumpsum-return-value').value = rate;
+        }
+        if (params.has('yrs')) {
+            const yrs = params.get('yrs');
+            document.getElementById('lumpsum-years-slider').value = yrs;
+            document.getElementById('lumpsum-years-value').value = yrs;
+        }
+    }
+}
+
+/**
+ * Exports currently calculated year-by-year projections into a CSV file
+ */
+function exportCSV() {
+    if (!window.currentCalculatedResult || !window.currentCalculatedResult.breakdown) {
+        showToast('Error: No calculations available for export!');
+        return;
+    }
+
+    const breakdown = window.currentCalculatedResult.breakdown;
+    let csvRows = [];
+    
+    // Determine headers based on active mode
+    let headers = [];
+    if (currentMode === 'sip') {
+        headers = ['Year', 'Monthly Investment (INR)', 'Invested this Year (INR)', 'Cumulative Invested (INR)', 'Interest Earned this Year (INR)', 'Closing Balance (INR)'];
+    } else if (currentMode === 'swp') {
+        headers = ['Year', 'Monthly Withdrawal (INR)', 'Withdrawn this Year (INR)', 'Cumulative Withdrawn (INR)', 'Interest Earned this Year (INR)', 'Closing Balance (INR)'];
+    } else {
+        headers = ['Year', 'Invested this Year (INR)', 'Cumulative Invested (INR)', 'Interest Earned this Year (INR)', 'Cumulative Interest (INR)', 'Closing Balance (INR)'];
+    }
+
+    csvRows.push(headers.join(','));
+
+    // Populate data
+    breakdown.forEach(row => {
+        let values = [];
+        if (currentMode === 'sip') {
+            values = [row.year, row.monthlyInvestment, row.investedThisYear, row.cumulativeInvested, row.interestEarnedThisYear, row.closingBalance];
+        } else if (currentMode === 'swp') {
+            values = [row.year, row.monthlyWithdrawal, row.withdrawnThisYear, row.cumulativeWithdrawn, row.interestEarnedThisYear, row.closingBalance];
+        } else {
+            values = [row.year, row.investedThisYear, row.cumulativeInvested, row.interestEarnedThisYear, row.cumulativeInterest, row.closingBalance];
+        }
+        csvRows.push(values.join(','));
+    });
+
+    // Create file blob and download
+    const csvContent = "data:text/csv;charset=utf-8," + csvRows.join("\n");
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    
+    const filename = `AlphaNifty_${currentMode.toUpperCase()}_Projection.csv`;
+    link.setAttribute("download", filename);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    showToast(`Successfully downloaded: ${filename}`);
+}
+
+/**
+ * Toast Notification system helper
+ */
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-message');
+    
+    toastMsg.innerText = message;
+    toast.classList.add('active');
+    
+    setTimeout(() => {
+        toast.classList.remove('active');
+    }, 4000);
+}
+
+/**
+ * Updates and displays the dynamic caution / safe indicator box.
+ * @param {string} type 'success', 'warning', 'caution', or 'info'
+ * @param {string} title Alert title text
+ * @param {string} desc Alert description text
+ * @param {string} iconClass FontAwesome icon class (e.g. 'fa-shield-halved', 'fa-circle-exclamation')
+ */
+function showAlert(type, title, desc, iconClass) {
+    const alertBox = document.getElementById('calculator-alert-box');
+    const alertIcon = document.getElementById('calculator-alert-icon');
+    const alertTitle = document.getElementById('calculator-alert-title');
+    const alertDesc = document.getElementById('calculator-alert-desc');
+
+    const visBox = document.getElementById('visualization-alert-box');
+    const visIcon = document.getElementById('visualization-alert-icon');
+    const visTitle = document.getElementById('visualization-alert-title');
+    const visDesc = document.getElementById('visualization-alert-desc');
+
+    // Update bottom alert
+    if (alertBox && alertIcon && alertTitle && alertDesc) {
+        alertBox.className = 'alert-box';
+        alertBox.classList.add(`${type}-alert`);
+        alertBox.classList.remove('hidden');
+        alertIcon.className = `fa-solid ${iconClass}`;
+        alertTitle.innerText = title;
+        alertDesc.innerText = desc;
+    }
+
+    // Update sub-visualization alert
+    if (visBox && visIcon && visTitle && visDesc) {
+        visBox.className = 'alert-box';
+        visBox.classList.add(`${type}-alert`);
+        visBox.classList.remove('hidden');
+        visIcon.className = `fa-solid ${iconClass}`;
+        visTitle.innerText = title;
+        visDesc.innerText = desc;
+    }
+}
+
+/**
+ * Hides the dynamic alert boxes.
+ */
+function hideAlert() {
+    const alertBox = document.getElementById('calculator-alert-box');
+    const visBox = document.getElementById('visualization-alert-box');
+    if (alertBox) {
+        alertBox.classList.add('hidden');
+    }
+    if (visBox) {
+        visBox.classList.add('hidden');
+    }
+}
+
+// Interactive 3D Rotatable Logo (Click & Drag / Touch Swipe to rotate 360 degrees)
+document.addEventListener('DOMContentLoaded', () => {
+    const logo3D = document.querySelector('.logo-3d-container');
+    const logoLink = document.querySelector('.logo-link');
+    if (!logo3D || !logoLink) return;
+
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let currentY = 0;
+    let currentX = 0;
+    let dragThreshold = 5;
+    let hasDragged = false;
+
+    // Track dragging to rotate
+    logoLink.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        hasDragged = false;
+        
+        // Disable continuous CSS animation during manual drag
+        logo3D.style.animation = 'none';
+        logo3D.style.transition = 'none'; // Snappy rotation response
+        e.preventDefault(); // Prevent text/image dragging ghost
+    });
+
+    window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        
+        const deltaX = e.clientX - startX;
+        const deltaY = e.clientY - startY;
+
+        if (Math.abs(deltaX) > dragThreshold || Math.abs(deltaY) > dragThreshold) {
+            hasDragged = true;
+        }
+
+        // Map mouse movements to Y and X rotations
+        const rotY = currentY + deltaX * 0.8;
+        const rotX = currentX - deltaY * 0.8;
+
+        logo3D.style.transform = `perspective(800px) rotateY(${rotY}deg) rotateX(${rotX}deg) scale(1.08)`;
+    });
+
+    window.addEventListener('mouseup', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+
+        const deltaX = e.clientX - startX;
+        const deltaY = e.clientY - startY;
+
+        currentY += deltaX * 0.8;
+        currentX -= deltaY * 0.8;
+
+        // Transition back to automatic continuous 360 spin
+        logo3D.style.transition = 'transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1)';
+        logo3D.style.transform = '';
+        
+        // Re-enable the continuous spin keyframes after transition
+        setTimeout(() => {
+            if (!isDragging) {
+                logo3D.style.animation = 'rotate3DContinuous 12s linear infinite';
+                currentY = 0;
+                currentX = 0;
+            }
+        }, 800);
+    });
+
+    // Prevent link clicking if they were dragging
+    logoLink.addEventListener('click', (e) => {
+        if (hasDragged) {
+            e.preventDefault();
+        }
+    });
+
+    // Touch support for mobile devices
+    logoLink.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        isDragging = true;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        hasDragged = false;
+        logo3D.style.animation = 'none';
+        logo3D.style.transition = 'none';
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+        if (!isDragging || e.touches.length !== 1) return;
+        const deltaX = e.touches[0].clientX - startX;
+        const deltaY = e.touches[0].clientY - startY;
+
+        if (Math.abs(deltaX) > dragThreshold || Math.abs(deltaY) > dragThreshold) {
+            hasDragged = true;
+        }
+
+        const rotY = currentY + deltaX * 0.8;
+        const rotX = currentX - deltaY * 0.8;
+        logo3D.style.transform = `perspective(800px) rotateY(${rotY}deg) rotateX(${rotX}deg) scale(1.08)`;
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        logo3D.style.transition = 'transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1)';
+        logo3D.style.transform = '';
+        setTimeout(() => {
+            if (!isDragging) {
+                logo3D.style.animation = 'rotate3DContinuous 12s linear infinite';
+                currentY = 0;
+                currentX = 0;
+            }
+        }, 800);
+    });
+});
+
+/**
+ * Shows only the educational card that matches the active calculator mode (SIP/SWP/Lumpsum).
+ */
+function updateEducationalCard(mode) {
+    document.querySelectorAll('.wealth-education-section .education-box').forEach(box => {
+        box.classList.add('hidden');
+    });
+    const activeEdu = document.getElementById(`edu-${mode}`);
+    if (activeEdu) {
+        activeEdu.classList.remove('hidden');
+    }
+}
+
+</script>
+</body>
+</html>
+
